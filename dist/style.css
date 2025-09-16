@@ -1,3 +1,11 @@
+:root {
+  --font-family: "Montserrat", sans-serif;
+  --second-family: "Helvetica Neue", sans-serif;
+  --third-family: "SF Pro", sans-serif;
+  --font3: "Inter", sans-serif;
+  --font4: "SF Compact Rounded", sans-serif;
+}
+
 *,
 *::before,
 *::after {
@@ -24,42 +32,42 @@ video {
 
 @font-face {
   font-family: "Montserrat";
-  src: url(../../assets/fonts/Montserrat_regular.ttf) format("ttf");
+  src: url(../../assets/fonts/Montserrat_regular.ttf) format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Montserrat";
-  src: url(../../assets/fonts/Montserrat_semiBold.ttf) format("ttf");
+  src: url(../../assets/fonts/Montserrat_semiBold.ttf) format("truetype");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Montserrat";
-  src: url(../../assets/fonts/Montserrat_bold.ttf) format("ttf");
+  src: url(../../assets/fonts/Montserrat_bold.ttf) format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Montserrat";
-  src: url(../../assets/fonts/Montserrat_black.ttf) format("ttf");
+  src: url(../../assets/fonts/Montserrat_black.ttf) format("truetype");
   font-weight: 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Inter";
-  src: url(../../assets/fonts/Inter_regular.ttf) format("ttf");
+  src: url(../../assets/fonts/Inter_regular.ttf) format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Inter";
-  src: url(../../assets/fonts/Inter_bold.ttf) format("ttf");
+  src: url(../../assets/fonts/Inter_bold.ttf) format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -94,10 +102,14 @@ video {
 }
 @font-face {
   font-family: "SF Compact Rounded";
-  src: url(../../assets/fonts/SF_compact_rounded.ttf) format("ttf");
+  src: url(../../assets/fonts/SF_compact_rounded.ttf) format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
+}
+h1 {
+  font-family: "SF Compact Rounded", sans-serif;
+  font-size: 4rem;
 }
 
 /*# sourceMappingURL=style.css.map */
