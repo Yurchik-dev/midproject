@@ -1,7 +1,8 @@
 
 // abstracts
 @use 'abstracts/variables';
-@use 'abstracts/mixins';
+@use 'abstracts/mixins' as *;
+@use 'abstracts/globals';
 
 // base
 @use 'base/reset';
@@ -23,7 +24,3 @@
 @use 'pages/product-details';
 
 
-h1 {
-    font-family: 'SF Compact Rounded', sans-serif;
-    font-size: 4rem;
-}

@@ -1,0 +1,33 @@
+@use 'variables';
+@use 'mixins' as *;
+
+body {
+    font-family: var(--main-font);
+    background-color: var(--color-white);
+}
+
+.container {
+    max-width: var(--container-width);
+    margin-inline: auto;
+}
+
+h2 {
+    font-weight: 900;
+    font-size: rem(40);
+    color: var(--text-color-main);
+}
+
+a,
+button,
+label,
+input,
+textarea,
+select,
+svg * {
+    transition-duration: var(--transition-duration);
+}
+
+a[class] {
+    text-decoration: none;
+}
+

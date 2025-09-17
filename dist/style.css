@@ -1,9 +1,46 @@
 :root {
-  --font-family: "Montserrat", sans-serif;
-  --second-family: "Helvetica Neue", sans-serif;
-  --third-family: "SF Pro", sans-serif;
+  --main-font: "Montserrat", sans-serif;
+  --second-font: "Helvetica Neue", sans-serif;
+  --third-font: "SF Pro", sans-serif;
   --font3: "Inter", sans-serif;
   --font4: "SF Compact Rounded", sans-serif;
+  --text-color-main: #000000;
+  --color-white: #ffffff;
+  --color-grey: #504E4A;
+  --details-color-main: #B92770;
+  --details-color-line: #72717433;
+  --container-width: 81.25rem;
+  --transition-duration: 0.2s;
+}
+
+body {
+  font-family: var(--main-font);
+  background-color: var(--color-white);
+}
+
+.container {
+  max-width: var(--container-width);
+  margin-inline: auto;
+}
+
+h2 {
+  font-weight: 900;
+  font-size: 2.5rem;
+  color: var(--text-color-main);
+}
+
+a,
+button,
+label,
+input,
+textarea,
+select,
+svg * {
+  transition-duration: var(--transition-duration);
+}
+
+a[class] {
+  text-decoration: none;
 }
 
 *,
@@ -32,84 +69,150 @@ video {
 
 @font-face {
   font-family: "Montserrat";
-  src: url(../../assets/fonts/Montserrat_regular.ttf) format("truetype");
+  src: url(./assets/fonts/Montserrat_regular.ttf) format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Montserrat";
-  src: url(../../assets/fonts/Montserrat_semiBold.ttf) format("truetype");
+  src: url(./assets/fonts/Montserrat_semiBold.ttf) format("truetype");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Montserrat";
-  src: url(../../assets/fonts/Montserrat_bold.ttf) format("truetype");
+  src: url(./assets/fonts/Montserrat_bold.ttf) format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Montserrat";
-  src: url(../../assets/fonts/Montserrat_black.ttf) format("truetype");
+  src: url(./assets/fonts/Montserrat_black.ttf) format("truetype");
   font-weight: 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Inter";
-  src: url(../../assets/fonts/Inter_regular.ttf) format("truetype");
+  src: url(./assets/fonts/Inter_regular.ttf) format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Inter";
-  src: url(../../assets/fonts/Inter_bold.ttf) format("truetype");
+  src: url(./assets/fonts/Inter_bold.ttf) format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Helvetica Neue";
-  src: url(../../assets/fonts/Helvetica_roman.woff2) format("woff2");
+  src: url(./assets/fonts/Helvetica_roman.woff2) format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Helvetica Neue";
-  src: url(../../assets/fonts/Helvetica_medium.woff2) format("woff2");
+  src: url(./assets/fonts/Helvetica_medium.woff2) format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Helvetica Neue";
-  src: url(../../assets/fonts/Helvetica_bold.woff2) format("woff2");
+  src: url(./assets/fonts/Helvetica_bold.woff2) format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "SF Pro Display";
-  src: url(../../assets/fonts/SF_bold.woff2) format("woff2");
+  src: url(./assets/fonts/SF_bold.woff2) format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "SF Compact Rounded";
-  src: url(../../assets/fonts/SF_compact_rounded.ttf) format("truetype");
+  src: url(./assets/fonts/SF_compact_rounded.ttf) format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
-h1 {
-  font-family: "SF Compact Rounded", sans-serif;
-  font-size: 4rem;
+.header_body {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 3rem;
+  border-bottom: 0.0625rem solid var(--details-color-line);
+}
+.header_body-socials {
+  display: flex;
+  column-gap: 1.5625rem;
+}
+.header_body-icons {
+  display: flex;
+  column-gap: 0.9375rem;
+}
+.header_menu {
+  padding-block: 1.8125rem 1.5rem;
+}
+.header_menu-items {
+  display: flex;
+  justify-content: center;
+  column-gap: 1.8125rem;
+}
+.header_menu-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  font-family: var(--main-font);
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--text-color-main);
+}
+
+.link-is-active {
+  color: var(--details-color-main);
+}
+
+.footer {
+  background-color: var(--color-grey);
+  background-image: url("./assets/icons/footer/vector_lines.svg");
+  background-repeat: repeat-y;
+  background-position: top center;
+}
+.footer_body {
+  padding-block: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  row-gap: 2rem;
+}
+.footer_body-title {
+  font-family: var(--font3);
+  font-weight: 700;
+  font-size: 1.1875rem;
+  color: var(--color-white);
+}
+.footer_body-benefits {
+  display: flex;
+  justify-content: space-between;
+}
+.footer_body-benefits-item {
+  display: flex;
+  align-items: center;
+  column-gap: 1.25rem;
+}
+.footer_body-benefits-descr {
+  font-family: var(--second-font);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  color: #fff;
+  line-height: 1.5;
 }
 
 /*# sourceMappingURL=style.css.map */

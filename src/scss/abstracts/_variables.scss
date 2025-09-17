@@ -1,8 +1,39 @@
+@use 'sass:math';
+@use 'mixins' as *;
 
 :root {
-  --font-family: "Montserrat", sans-serif;
-  --second-family: "Helvetica Neue", sans-serif;
-  --third-family: "SF Pro", sans-serif;
-  --font3: "Inter", sans-serif;
-  --font4: "SF Compact Rounded", sans-serif;
+    // fonts
+    --main-font: "Montserrat", sans-serif;
+    --second-font: "Helvetica Neue", sans-serif;
+    --third-font: "SF Pro", sans-serif;
+    --font3: "Inter", sans-serif;
+    --font4: "SF Compact Rounded", sans-serif;
+    // colors
+    --text-color-main: #000000;
+    --color-white: #ffffff;
+    --color-grey: #504E4A;
+
+    --details-color-main: #B92770;
+    --details-color-line: #72717433;
+    // settings
+    --container-width: #{rem(1300)}; 
+    --transition-duration: 0.2s;
+
 }
+
+
+// $laptop: 1440;
+// $tablet: 1024;
+// $mobile: 768;
+// $mobile-s: 480;
+
+
+
+
+// stroke-width: 1px;
+// stroke: #000;
+// box-shadow: 0 20px 80px 0 rgba(193, 199, 212, 0.3); contactus
+
+// box-shadow: 0 20px 80px 0 rgba(193, 199, 212, 0.7); aboutus -50%
+// box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25); 
+// box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25); aboutus cards
