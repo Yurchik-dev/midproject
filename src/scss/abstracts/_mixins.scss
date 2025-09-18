@@ -10,6 +10,12 @@
   }
 }
 
+@mixin flex-row-gap($gap) {
+  display: flex;
+  flex-direction: column;
+  row-gap: rem($gap);
+}
+
 
 
 

@@ -2,7 +2,6 @@
 // abstracts
 @use 'abstracts/variables';
 @use 'abstracts/mixins' as *;
-@use 'abstracts/globals';
 
 // base
 @use 'base/reset';
@@ -22,5 +21,36 @@
 @use 'pages/cart';
 @use 'pages/catalog';
 @use 'pages/product-details';
+
+
+body {
+    font-family: var(--main-font);
+    background-color: var(--color-white);
+}
+
+.container {
+    max-width: var(--container-width);
+    margin-inline: auto;
+}
+
+h2 {
+    font-weight: 900;
+    font-size: rem(40);
+    color: var(--text-color-main);
+}
+
+a,
+button,
+label,
+input,
+textarea,
+select,
+svg * {
+    transition-duration: var(--transition-duration);
+}
+
+a[class] {
+    text-decoration: none;
+}
 
 

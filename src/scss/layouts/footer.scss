@@ -3,16 +3,22 @@
 @use '../abstracts/variables';
 
 .footer {
-    background-color: var(--color-grey);
-    background-image: url('./assets/icons/footer/vector_lines.svg');
-    background-repeat: repeat-y;
-    background-position: top center; 
+    font-family: var(--second-font);
+    font-weight: 400;
+    line-height: 1.5;
 
-    &_body {
-        padding-block: rem(40);
-        display: flex;
-        flex-direction: column;
-        row-gap: rem(32);
+    &_benefits {
+        background-color: var(--color-grey);
+        background-image: url('./assets/icons/footer/vector_lines.svg');
+        background-repeat: repeat-y;
+        background-position: top center; 
+
+        &-inner {
+            padding-block: rem(40);
+            display: flex;
+            flex-direction: column;
+            row-gap: rem(32);
+        }
 
         &-title {
             font-family: var(--font3);
@@ -21,7 +27,7 @@
             color: var(--color-white);
         }
 
-        &-benefits {
+        &-wrapper {
             display: flex;
             justify-content: space-between;
             &-item {
@@ -31,12 +37,73 @@
             }
 
             &-descr {
-                font-family: var(--second-font);
                 font-weight: 500;
                 font-size: rem(15);
-                color: #fff;
-                line-height: 1.5;
+                color: var(--color-white);
             }
         }
     }
+
+    &_contacts {
+        padding-block: rem(120) rem(110);
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        font-size: rem(15);
+
+        &-info {
+            @include flex-row-gap(50);
+        }
+
+        &-lists {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        &-item {
+            @include flex-row-gap(24);
+        }
+
+        &-list {
+            @include flex-row-gap(12);
+        }
+
+        &-shipping {
+            @include flex-row-gap(24);
+        }
+
+        &-descr {
+            @include flex-row-gap(24);
+        }
+
+        &-unit {
+            display: flex;
+            align-items: center;
+            column-gap: rem(14);
+        }
+
+        &-contact {
+            justify-self: end;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            max-width: rem(375);
+        }
+
+        &-block {
+            display: flex;
+            flex-wrap: wrap;
+            column-gap: rem(22);
+            row-gap: rem(30);
+        }
+    }
+
+}
+
+small {
+    display: block;
+    text-align: center;
+    font-family: var(--font3);
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.35);
+    padding-bottom: rem(46);
 }
