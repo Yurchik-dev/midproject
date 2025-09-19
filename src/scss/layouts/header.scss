@@ -3,10 +3,12 @@
 @use '../abstracts/variables';
 
 .header {
+    padding-block: rem(48) rem(24);
+
     &_body {
         display: flex;
         justify-content: space-between;
-        padding-block: rem(48);
+        padding-bottom: rem(48);
         border-bottom: rem(1) solid var(--details-color-line);
 
         &-socials {
@@ -21,7 +23,7 @@
     }
 
     &_menu {
-        padding-block: rem(29) rem(24);
+        padding-top: rem(29);
 
         &-items {
             display: flex;

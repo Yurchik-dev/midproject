@@ -7,6 +7,7 @@
   --text-color-main: #000000;
   --color-white: #ffffff;
   --color-grey: #504E4A;
+  --color-bg-grey: #E7E8E9;
   --details-color-main: #B92770;
   --details-color-line: #72717433;
   --container-width: 81.25rem;
@@ -114,10 +115,24 @@ video {
   font-style: normal;
   font-display: swap;
 }
+.button {
+  display: inline-flex;
+  background-color: var(--details-color-main);
+  padding: 1.125rem 1.25rem;
+  color: var(--color-white);
+  font-size: 1.125rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+}
+
+.header {
+  padding-block: 3rem 1.5rem;
+}
 .header_body {
   display: flex;
   justify-content: space-between;
-  padding-block: 3rem;
+  padding-bottom: 3rem;
   border-bottom: 0.0625rem solid var(--details-color-line);
 }
 .header_body-socials {
@@ -129,7 +144,7 @@ video {
   column-gap: 0.9375rem;
 }
 .header_menu {
-  padding-block: 1.8125rem 1.5rem;
+  padding-top: 1.8125rem;
 }
 .header_menu-items {
   display: flex;
@@ -154,18 +169,16 @@ video {
   font-family: var(--second-font);
   font-weight: 400;
   line-height: 1.5;
+  padding-bottom: 2.875rem;
 }
 .footer_benefits {
-  background-color: var(--color-grey);
-  background-image: url("./assets/icons/footer/vector_lines.svg");
-  background-repeat: repeat-y;
-  background-position: top center;
+  background: var(--color-grey) url("./assets/icons/footer/vector_lines.svg") repeat-y top center;
 }
 .footer_benefits-inner {
-  padding-block: 2.5rem;
   display: flex;
   flex-direction: column;
   row-gap: 2rem;
+  padding-block: 2.5rem;
 }
 .footer_benefits-title {
   font-family: var(--font3);
@@ -247,12 +260,21 @@ small {
   font-family: var(--font3);
   font-size: 14px;
   color: rgba(0, 0, 0, 0.35);
-  padding-bottom: 2.875rem;
+}
+
+html, body {
+  height: 100%;
 }
 
 body {
+  display: flex;
+  flex-direction: column;
   font-family: var(--main-font);
   background-color: var(--color-white);
+}
+
+main {
+  flex: 1;
 }
 
 .container {
@@ -260,10 +282,21 @@ body {
   margin-inline: auto;
 }
 
-h2 {
+.h1 {
+  font-weight: 900;
+  font-size: 50px;
+  color: #000;
+  line-height: 1.25;
+}
+
+.h2 {
   font-weight: 900;
   font-size: 2.5rem;
   color: var(--text-color-main);
+}
+
+.white {
+  color: var(--color-white);
 }
 
 a,
@@ -278,6 +311,90 @@ svg * {
 
 a[class] {
   text-decoration: none;
+}
+
+.home {
+  padding-bottom: 7.5rem;
+  font-weight: 400;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+.home_wrapper {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 6.25rem auto;
+}
+.home_hero-main {
+  padding-block: 7.25rem 7.5rem;
+  background-color: var(--color-bg-grey);
+  grid-row: 1/3;
+  grid-column: 1;
+}
+.home_hero-inner {
+  display: flex;
+}
+.home_hero-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  row-gap: 1.875rem;
+}
+.home_hero-descr {
+  font-weight: 400;
+  font-size: 17px;
+  color: #504e4a;
+  line-height: 1.5;
+}
+.home_hero-secondary {
+  grid-row: 2/4;
+  grid-column: 1;
+  height: 35.375rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  box-shadow: 0 1.25rem 5rem 0 rgba(193, 199, 212, 0.7);
+}
+.home_hero-discount {
+  position: relative;
+  max-width: 40.375rem;
+  background-image: url(./assets/images/homepage-img/homepage_discount.png);
+}
+.home_hero-discount::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+.home_hero-discount > * {
+  position: relative;
+  z-index: 1;
+}
+.home_hero-discount-inner {
+  display: flex;
+  flex-direction: column;
+  row-gap: 1.875rem;
+  align-items: start;
+  padding: 11.8125rem 11.25rem 0 4.375rem;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 5.625rem 5.625rem 4.75rem 4.375rem;
+  background-color: var(--color-white);
+}
+.intro_header {
+  display: flex;
+  align-items: center;
+  column-gap: 1.375rem;
+}
+.intro_header-head {
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+.intro_header-descr {
+  color: var(--color-grey);
 }
 
 /*# sourceMappingURL=style.css.map */

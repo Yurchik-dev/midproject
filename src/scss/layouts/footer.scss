@@ -6,18 +6,15 @@
     font-family: var(--second-font);
     font-weight: 400;
     line-height: 1.5;
+    padding-bottom: rem(46);
 
     &_benefits {
-        background-color: var(--color-grey);
-        background-image: url('./assets/icons/footer/vector_lines.svg');
-        background-repeat: repeat-y;
-        background-position: top center; 
-
+        background: var(--color-grey) url('./assets/icons/footer/vector_lines.svg') repeat-y top center;
+        
         &-inner {
+            @include flex-row-gap(32);
+
             padding-block: rem(40);
-            display: flex;
-            flex-direction: column;
-            row-gap: rem(32);
         }
 
         &-title {
@@ -30,6 +27,7 @@
         &-wrapper {
             display: flex;
             justify-content: space-between;
+
             &-item {
                 display: flex;
                 align-items: center;
@@ -105,5 +103,4 @@ small {
     font-family: var(--font3);
     font-size: 14px;
     color: rgba(0, 0, 0, 0.35);
-    padding-bottom: rem(46);
 }

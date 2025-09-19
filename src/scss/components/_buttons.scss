@@ -1,0 +1,14 @@
+@use 'sass:math';
+@use '../abstracts/mixins' as *;
+@use '../abstracts/variables';
+
+.button {
+    display: inline-flex;
+    background-color: var(--details-color-main);
+    padding: rem(18) rem(20);
+    color: var(--color-white);
+    font-size: rem(18);
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+}

@@ -22,10 +22,20 @@
 @use 'pages/catalog';
 @use 'pages/product-details';
 
+// GLOBAL SETTINGS
+html, body {
+    height: 100%;
+}
 
 body {
+    display: flex;
+    flex-direction: column;
     font-family: var(--main-font);
     background-color: var(--color-white);
+}
+
+main {
+    flex: 1;
 }
 
 .container {
@@ -33,11 +43,24 @@ body {
     margin-inline: auto;
 }
 
-h2 {
+.h1 {
+    // font-family: var(--main-font);
+    font-weight: 900;
+    font-size: 50px;
+    color: #000;
+    line-height: 1.25;
+}
+
+.h2 {
     font-weight: 900;
     font-size: rem(40);
     color: var(--text-color-main);
 }
+
+.white {
+    color: var(--color-white);
+}
+
 
 a,
 button,
@@ -52,5 +75,110 @@ svg * {
 a[class] {
     text-decoration: none;
 }
+
+// HOMEPAGE STYLING
+.home {
+    padding-bottom: rem(120);
+    font-weight: 400;
+    font-size: rem(17);
+    line-height: 1.5;
+
+    &_wrapper {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto rem(100) auto;
+    }
+
+    &_hero {
+
+        &-main {
+            padding-block: rem(116) rem(120);
+            background-color: var(--color-bg-grey);
+            grid-row: 1/3;
+            grid-column: 1;
+        }
+
+        &-inner {
+            display: flex;
+        }
+
+        &-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: start;
+            row-gap: rem(30);
+        }
+
+        &-descr {
+            font-weight: 400;
+            font-size: 17px;
+            color: #504e4a;
+            line-height: 1.5;
+        }
+        
+        &-secondary {
+            grid-row: 2/4;
+            grid-column: 1;
+            height: rem(566);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            box-shadow: 0 rem(20) rem(80) 0 rgba(193, 199, 212, 0.7);
+        }
+
+        &-discount {
+            position: relative;
+            max-width: rem(646);
+            background-image: url(./assets/images/homepage-img/homepage_discount.png);
+
+
+            &::after {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.4);
+            }
+
+            & > * {
+                position: relative;
+                z-index: 1;
+            }
+
+            &-inner {
+                @include flex-row-gap(30);
+                align-items: start;
+                padding: rem(189) rem(180) 0 rem(70);
+            }
+        }
+    }
+    
+}
+
+.intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: rem(90) rem(90) rem(76) rem(70);
+    background-color: var(--color-white);
+
+    &_header {
+        display: flex;
+        align-items: center;
+        column-gap: rem(22);
+
+        &-head {
+            font-weight: 700;
+            font-size: rem(20);
+        }
+
+        &-descr {
+            color: var(--color-grey);
+        }
+    }
+        
+}
+
+
+
 
 
