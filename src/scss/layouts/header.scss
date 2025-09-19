@@ -2,6 +2,10 @@
 @use '../abstracts/mixins' as *;
 @use '../abstracts/variables';
 
+.link-is-active {
+    color: var(--details-color-main);
+}
+
 .header {
     padding-block: rem(48) rem(24);
 
@@ -23,6 +27,7 @@
     }
 
     &_menu {
+
         padding-top: rem(29);
 
         &-items {
@@ -35,7 +40,6 @@
             display: inline-flex;
             align-items: center;
             gap: rem(5);   
-            font-family: var(--main-font);
             font-weight: 700;
             font-size: rem(18);
             color: var(--text-color-main);
@@ -44,7 +48,5 @@
 }
 
 
-.link-is-active {
-    color: var(--details-color-main);
-}
+
 

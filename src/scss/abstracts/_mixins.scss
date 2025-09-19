@@ -6,7 +6,7 @@
   @if math.is-unitless($pixel) {
     @return math.div($pixel, 16) + rem;
   } @else {
-    @error 'Не используйте единицы измерения при работе с функцией rem()! Передавайте аргументом только числа.'
+    @error 'Don\'t use units in this function rem()! You should passed only digits!'
   }
 }
 
@@ -14,6 +14,11 @@
   display: flex;
   flex-direction: column;
   row-gap: rem($gap);
+}
+
+@mixin fontParams($size, $weight) {
+  font-size: $size;
+  font-weight: $weight;
 }
 
 

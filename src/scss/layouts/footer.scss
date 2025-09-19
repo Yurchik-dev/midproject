@@ -2,6 +2,14 @@
 @use '../abstracts/mixins' as *;
 @use '../abstracts/variables';
 
+small {
+    display: block;
+    text-align: center;
+    font-family: var(--font3);
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.35);
+}
+
 .footer {
     font-family: var(--second-font);
     font-weight: 400;
@@ -92,15 +100,12 @@
             flex-wrap: wrap;
             column-gap: rem(22);
             row-gap: rem(30);
+
+            & p {
+                font-size: rem(15);
+            }
         }
     }
 
 }
 
-small {
-    display: block;
-    text-align: center;
-    font-family: var(--font3);
-    font-size: 14px;
-    color: rgba(0, 0, 0, 0.35);
-}
