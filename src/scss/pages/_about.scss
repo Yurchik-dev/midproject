@@ -1,0 +1,87 @@
+@use 'sass:math';
+@use '../abstracts/mixins' as *;
+@use '../abstracts/variables';
+
+
+.about_hero {
+
+    &-inner {
+
+        @include flex-row-gap(20);
+        @include backgroundImage('./assets/images/about-img/about_hero.png');
+
+        position: relative;
+        justify-content: center;
+        align-items: center;
+        height: rem(554);
+
+        & > p {
+            text-align: center;
+            color: var(--color-white);
+        }
+    }
+}
+
+.about_advantages {
+    
+    &-inner {
+        display: flex;
+        justify-content: space-between;
+    }
+    
+    &-item {
+        @include flex-row-gap(22);
+        align-items: center;
+        text-align: center;
+        max-width: rem(260);
+    }
+    &-title {
+        font-size: rem(20);
+        font-weight: 700;
+        color: var(--text-color-main);
+    }
+
+    &-subtitle {
+        color: var(--text-color-main);
+    }
+    
+}
+
+.about_arrivals {
+
+    &-inner {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        column-gap: rem(43);
+    }
+
+    &-info {
+        @include flex-row-gap(30);
+        align-items: start;
+    }
+}
+
+.team_item {
+    padding-bottom: rem(50);
+    gap: rem(27);
+
+    &-name {
+        font-weight: 700;
+        font-size: rem(22);
+    }
+}
+
+.team_title {
+    position: relative;
+    display: inline-block;
+    margin: 0 auto;
+
+    &::after {
+        content: '';
+        display: block;
+        margin-top: rem(10);
+        width: 100%;
+        height: rem(2);
+        background-color: var(--details-color-main);
+    }     
+}

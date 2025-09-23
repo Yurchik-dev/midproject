@@ -2,9 +2,6 @@
 @use '../abstracts/mixins' as *;
 @use '../abstracts/variables';
 
-.link-is-active {
-    color: var(--details-color-main);
-}
 
 .header {
     padding-block: rem(48) rem(24);
@@ -45,6 +42,10 @@
             color: var(--text-color-main);
         }
     }
+}
+
+.link-is-active {
+    color: var(--details-color-main);
 }
 
 

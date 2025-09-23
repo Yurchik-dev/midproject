@@ -74,6 +74,12 @@ p {
     line-height: 1.25;
 }
 
+.h1-pages-background {
+    font-weight: 700;
+    font-size: rem(50);
+    color: var(--color-white);
+}
+
 .h2 {
     font-weight: 900;
     font-size: rem(40);
@@ -183,39 +189,32 @@ p {
         padding-bottom: rem(60);
     }
 
-    &-container {
-        background-color: aqua;
-        height: rem(100);
+    // &-container {
+    //     // background-color: aqua;
+    //     // height: rem(100);
+    // }
+
+    &-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        box-shadow: var(--box-shadow-box-07);
     }
 }
 
 .banner_inner {
+
+    @include backgroundImage('./assets/images/homepage-img/homepage_offer.png');
+
     position: relative;
     width: 100%;
     height: rem(407);
-
     display: flex;
     align-items: center;
-    column-gap: rem(174);
     justify-content: center;
-
-    background-image: url(./assets/images/homepage-img/homepage_offer.png);
-    background-repeat: no-repeat;
-    background-position: center center;
-    background-size: cover;
+    column-gap: rem(174);
     box-shadow: var(--box-shadow-box-07);
-
-    &::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.4);
-    }
-
-    & > * {
-        position: relative;
-        z-index: 1;
-    }
 
     &-discount {
         @include flex-row-gap(0);
@@ -226,7 +225,7 @@ p {
         font-weight: 700;
         color: var(--color-white);
 
-        // because of big font size
+        // This 'dances with buben' because of big font size
         transform: translateY(-20px);
         line-height: .9; 
     }
@@ -244,7 +243,36 @@ p {
 
 }
 
+// additional class modificators
 
+// for customer section
+.grid-3-col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: rem(20);
+}
+
+.gap-35 {
+    column-gap: rem(35);
+}
+
+.not-shadow {
+    box-shadow: none;
+}
+
+.customer_item {
+    padding: rem(44) rem(40) rem(47) rem(40);
+    gap: rem(24);
+
+    &-descr {
+        color: var(--text-color-main);
+    }
+
+    &-author {
+        font-weight: 700;
+        color: var(--details-color-main);
+    }
+}
 
 
 

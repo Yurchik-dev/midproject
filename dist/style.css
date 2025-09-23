@@ -128,8 +128,11 @@ video {
   cursor: pointer;
 }
 
-.link-is-active {
-  color: var(--details-color-main);
+.product-card {
+  position: relative;
+  max-height: 35.5625rem;
+  max-width: 18.5rem;
+  background-color: aqua;
 }
 
 .header {
@@ -164,6 +167,10 @@ video {
   font-weight: 700;
   font-size: 1.125rem;
   color: var(--text-color-main);
+}
+
+.link-is-active {
+  color: var(--details-color-main);
 }
 
 small {
@@ -266,6 +273,92 @@ small {
   font-size: 0.9375rem;
 }
 
+.about_hero-inner {
+  display: flex;
+  flex-direction: column;
+  row-gap: 1.25rem;
+  background-image: url("./assets/images/about-img/about_hero.png");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+}
+.about_hero-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+.about_hero-inner > * {
+  position: relative;
+  z-index: 1;
+}
+.about_hero-inner {
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  height: 34.625rem;
+}
+.about_hero-inner > p {
+  text-align: center;
+  color: var(--color-white);
+}
+
+.about_advantages-inner {
+  display: flex;
+  justify-content: space-between;
+}
+.about_advantages-item {
+  display: flex;
+  flex-direction: column;
+  row-gap: 1.375rem;
+  align-items: center;
+  text-align: center;
+  max-width: 16.25rem;
+}
+.about_advantages-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-color-main);
+}
+.about_advantages-subtitle {
+  color: var(--text-color-main);
+}
+
+.about_arrivals-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 2.6875rem;
+}
+.about_arrivals-info {
+  display: flex;
+  flex-direction: column;
+  row-gap: 1.875rem;
+  align-items: start;
+}
+
+.team_item {
+  padding-bottom: 3.125rem;
+  gap: 1.6875rem;
+}
+.team_item-name {
+  font-weight: 700;
+  font-size: 1.375rem;
+}
+
+.team_title {
+  position: relative;
+  display: inline-block;
+  margin: 0 auto;
+}
+.team_title::after {
+  content: "";
+  display: block;
+  margin-top: 0.625rem;
+  width: 100%;
+  height: 0.125rem;
+  background-color: var(--details-color-main);
+}
+
 html, body {
   height: 100%;
 }
@@ -315,6 +408,12 @@ p {
   font-weight: 900;
   font-size: 3.125rem;
   line-height: 1.25;
+}
+
+.h1-pages-background {
+  font-weight: 700;
+  font-size: 3.125rem;
+  color: var(--color-white);
 }
 
 .h2 {
@@ -411,24 +510,19 @@ p {
   text-align: center;
   padding-bottom: 3.75rem;
 }
-.card_block-container {
-  background-color: aqua;
-  height: 6.25rem;
+.card_block-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: var(--box-shadow-box-07);
 }
 
 .banner_inner {
-  position: relative;
-  width: 100%;
-  height: 25.4375rem;
-  display: flex;
-  align-items: center;
-  column-gap: 10.875rem;
-  justify-content: center;
-  background-image: url(./assets/images/homepage-img/homepage_offer.png);
+  background-image: url("./assets/images/homepage-img/homepage_offer.png");
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;
-  box-shadow: var(--box-shadow-box-07);
 }
 .banner_inner::after {
   content: "";
@@ -439,6 +533,16 @@ p {
 .banner_inner > * {
   position: relative;
   z-index: 1;
+}
+.banner_inner {
+  position: relative;
+  width: 100%;
+  height: 25.4375rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 10.875rem;
+  box-shadow: var(--box-shadow-box-07);
 }
 .banner_inner-discount {
   display: flex;
@@ -461,6 +565,32 @@ p {
   row-gap: 1.875rem;
   max-width: 26.375rem;
   align-items: start;
+}
+
+.grid-3-col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 1.25rem;
+}
+
+.gap-35 {
+  column-gap: 2.1875rem;
+}
+
+.not-shadow {
+  box-shadow: none;
+}
+
+.customer_item {
+  padding: 2.75rem 2.5rem 2.9375rem 2.5rem;
+  gap: 1.5rem;
+}
+.customer_item-descr {
+  color: var(--text-color-main);
+}
+.customer_item-author {
+  font-weight: 700;
+  color: var(--details-color-main);
 }
 
 /*# sourceMappingURL=style.css.map */

@@ -21,6 +21,26 @@
   font-weight: $weight;
 }
 
+@mixin backgroundImage($url) {
+  
+    background-image: url($url);
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+
+    &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    }
+
+    & > * {
+        position: relative;
+        z-index: 1;
+    }
+}
+
 
 
 

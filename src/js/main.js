@@ -1,2 +1,4 @@
+import {getPages} from "./navigation.js";
 
-console.log('hello script');
+getPages();
+
