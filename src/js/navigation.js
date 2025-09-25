@@ -15,8 +15,9 @@ async function loadComponent(componentName, container) {
     await getContent(url, container)
 
     if(componentName === 'header') {
-        let navLinks = [...document.querySelectorAll('.header_menu-link')]
-
+        let navLinks = [...document.querySelectorAll('a[data-navlink]')]
+        console.log(navLinks);
+        
         navLinks.forEach(link => {
             link.addEventListener('click', (e) => {
                 e.preventDefault()

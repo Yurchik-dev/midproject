@@ -1,4 +1,4 @@
-import {getPages} from "./navigation.js";
+import { getPages } from "./navigation.js";
 
 getPages();
 

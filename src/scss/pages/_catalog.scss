@@ -1,0 +1,32 @@
+@use 'sass:math';
+@use '../abstracts/mixins' as *;
+@use '../abstracts/variables';
+
+.catalog_inner {
+    padding-top: rem(38);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: rem(50);
+}
+
+.catalog_main {
+    @include flex-row-gap(35);
+
+    &-filters {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: var(--color-grey);
+    }
+
+    &-select {
+        display: inline-flex;
+        align-items: center;
+        column-gap: rem(43);
+        padding: rem(10) rem(14);
+        border: rem(2) solid #d9d9d9;
+        color: inherit;
+        font-family: inherit;
+    }
+
+}

@@ -1,0 +1,121 @@
+@use 'sass:math';
+@use '../abstracts/mixins' as *;
+@use '../abstracts/variables';
+
+.cart_hero {
+    &-inner {
+        @include flex-row-gap(20);
+        @include backgroundImage('./assets/images/cart-img/cart_hero.png');
+        @include contentAboveBackground;
+        height: rem(230);
+    }
+}
+
+.cart_main {
+    display: grid;
+    font-family: var(--third-font);
+    font-size: rem(18);
+    font-weight: 700;
+
+    &-inner {
+        width: 100%;
+    }
+
+    &-block {
+        @include grid-cart;
+
+        background-color: var(--color-grey);
+        padding-block: rem(18) rem(20);
+        color: var(--color-white);
+    }
+
+    &-items {
+        @include grid-cart;
+
+        align-items: center;
+        padding-block: 1rem;
+        border-bottom: var(--border-bottom-line);
+    }
+
+    &-quantity {
+        @include flex-center;
+        column-gap: 1rem;
+
+        & button {
+            background: none;
+            border: none;
+            font-size: rem(34);
+            font-weight: 700;
+        }
+
+        & span {
+            text-align: center;
+            font-size: rem(25);
+            font-weight: 700;
+        }
+    }
+
+    &-buttons {
+        display: flex;
+        column-gap: rem(20);
+        font-size: rem(15);
+    }
+
+    &-removeItem {
+        border: none;
+        background: none;
+        display: inline-flex;
+        justify-self: center;
+        padding: 1rem;
+    }
+
+    &-summary {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        column-gap: 1rem;
+        padding-top: rem(70);
+    }
+}
+
+.cart_output {
+    @include flex-row-gap(40);
+
+    padding: rem(55) rem(47) rem(40) rem(40);
+    background-color: var(--color-grey);
+    width: rem(570);
+
+    font-family: var(--main-font);
+    font-size: rem(17);
+    color: var(--color-white);
+
+    &-items {
+        @include flex-row-gap(15);
+    }
+
+    &-item {
+        display: flex;
+        justify-content: space-between;
+
+        &:not(:last-child) {
+            padding-bottom: rem(16);
+            border-bottom: var(--border-bottom-line);
+        }
+    }
+
+    & button {
+        align-self: start;
+    }
+}
+
+.div {
+    @include flex-center;
+    width: rem(18);
+    height: rem(18);
+    border-radius: 50%;
+    background-color: transparent;
+    border: rem(2) solid var(--details-color-main);
+    font-weight: 600;
+    font-size: rem(12);
+    color: var(--details-color-main);
+}
