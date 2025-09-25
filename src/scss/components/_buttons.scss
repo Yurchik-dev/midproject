@@ -12,4 +12,11 @@
     font-weight: 700;
     border: none;
     cursor: pointer;
+
+    &-cart {
+        padding: rem(10) rem(26);
+        font-size: rem(17);
+        font-family: var(--third-font);
+    }
 }
+

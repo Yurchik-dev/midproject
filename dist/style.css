@@ -8,11 +8,13 @@
   --color-white: #ffffff;
   --color-grey: #504E4A;
   --color-bg-grey: #E7E8E9;
+  --color-light-grey: #d9d9d9;
   --details-color-main: #B92770;
   --details-color-line: #72717433;
   --box-shadow-box-07: 0 20px 80px 0 rgba(193, 199, 212, 0.7);
   --box-shadow-box-03: 0 20px 80px 0 rgba(193, 199, 212, 0.3);
   --border-bottom-line: 0.125rem solid var(--details-color-main);
+  --border-focus: 0.125rem solid var(--color-light-grey);
   --container-width: 81.25rem;
   --transition-duration: 0.2s;
 }
@@ -129,12 +131,53 @@ video {
   border: none;
   cursor: pointer;
 }
+.button-cart {
+  padding: 0.625rem 1.625rem;
+  font-size: 1.0625rem;
+  font-family: var(--third-font);
+}
 
-.product-card {
+.product_card {
   position: relative;
-  max-height: 35.5625rem;
+  display: flex;
+  flex-direction: column;
+  row-gap: 1.5625rem;
+  justify-content: center;
   max-width: 18.5rem;
-  background-color: aqua;
+  padding-bottom: 3.125rem;
+}
+.product_card-describe {
+  display: flex;
+  flex-direction: column;
+  row-gap: 0.9375rem;
+  align-items: center;
+  text-align: center;
+}
+.product_card-name {
+  font-weight: 700;
+  font-size: 1.1875rem;
+  color: var(--text-color-main);
+}
+.product_card-price {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  color: var(--color-grey);
+}
+.product_card ::after {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  content: "SALE";
+  position: absolute;
+  padding: 0.375rem 0.625rem;
+  width: 3.375rem;
+  height: 1.75rem;
+  top: 0.9375rem;
+  left: 0.9375rem;
+  background-color: var(--details-color-main);
+  color: var(--color-white);
+  font-weight: 700;
+  font-size: 0.75rem;
 }
 
 .header {
@@ -476,11 +519,13 @@ small {
 .contact_form-group label input {
   height: 2.625rem;
   border: 0.125rem solid #d9d9d9;
+  outline-color: var(--details-color-main);
 }
 .contact_form-group label textarea {
   resize: none;
   height: 7.3125rem;
   border: 0.125rem solid #d9d9d9;
+  outline-color: var(--details-color-main);
 }
 
 .cart_hero-inner {
@@ -623,7 +668,7 @@ small {
 .catalog_inner {
   padding-top: 2.375rem;
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 1fr 21.25rem;
   gap: 3.125rem;
 }
 
@@ -639,13 +684,66 @@ small {
   color: var(--color-grey);
 }
 .catalog_main-select {
-  display: inline-flex;
-  align-items: center;
-  column-gap: 2.6875rem;
-  padding: 0.625rem 0.875rem;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  height: 2.375rem;
+  padding-inline: 0.875rem 2.6875rem;
+  background: url(./assets/icons/catalog/select_arrow.svg) no-repeat right 0.875rem center;
+  cursor: pointer;
   border: 0.125rem solid #d9d9d9;
   color: inherit;
   font-family: inherit;
+  font-size: 1rem;
+}
+
+.catalog_container {
+  display: flex;
+  column-gap: 0.6875rem;
+  flex-wrap: wrap;
+}
+
+.catalog_aside {
+  display: flex;
+  flex-direction: column;
+  row-gap: 2.125rem;
+}
+.catalog_aside-article {
+  display: flex;
+  flex-direction: column;
+  row-gap: 1.4375rem;
+}
+
+.catalog_search {
+  padding-inline: 0.875rem 2.6875rem;
+  height: 2.375rem;
+  background: url(./assets/icons/catalog/zoom-icon.svg) no-repeat right 0.875rem center;
+  cursor: pointer;
+  border: 0.125rem solid #d9d9d9;
+}
+.catalog_search::placeholder {
+  font-family: var(--main-font);
+  font-size: 1rem;
+  color: var(--color-grey);
+}
+
+.catalog_best {
+  display: flex;
+  flex-direction: column;
+  row-gap: 1.5625rem;
+  font-size: 0.9375rem;
+}
+.catalog_best-item {
+  display: flex;
+  column-gap: 1.25rem;
+  align-items: center;
+}
+.catalog_best-image img {
+  max-width: none;
+}
+.catalog_best-descr p {
+  font-size: 0.9375rem;
+  color: var(--text-color-main);
 }
 
 html, body {
@@ -692,6 +790,14 @@ p {
   color: var(--color-grey);
 }
 
+input, select {
+  outline-color: var(--color-grey);
+}
+
+button {
+  outline-color: var(--color-light-grey);
+}
+
 .container {
   max-width: var(--container-width);
   margin-inline: auto;
@@ -717,6 +823,10 @@ p {
 .h3 {
   font-weight: 700;
   font-size: 1.5625rem;
+}
+
+.h4 {
+  font-size: 1.0625rem;
 }
 
 .white {

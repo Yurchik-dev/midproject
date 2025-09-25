@@ -22,9 +22,10 @@
     align-items: center;
 }
 
-@mixin fontParams($size, $weight) {
+@mixin fontParams($size, $weight, $color) {
   font-size: $size;
   font-weight: $weight;
+  color: $color;
 }
 
 @mixin grid-cart {
