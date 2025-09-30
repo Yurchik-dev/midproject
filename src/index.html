@@ -9,58 +9,39 @@
 
 </head>
 <body>
+    <div class="modal" id="login-modal" data-js-modal>
+  <div class="modal_overlay"></div>
+
+
+  <div class="modal_content">
+    <button class="modal_close" aria-label="close">×</button>
+
+    <form class="modal_form">
+
+      <div class="form_group">
+        <label for="email">Email <span>*</span></label>
+        <input type="email" id="email" name="email" required />
+      </div>
+
+      <div class="form__group">
+        <label for="password">Password <span>*</span></label>
+        <input type="password" id="password" name="password" required />
+      </div>
+
+      <div class="form__options">
+        <label class="checkbox">
+          <input type="checkbox" name="remember" />
+          Remember me
+        </label>
+        <a href="#" class="form__link">Forgot Your Password?</a>
+      </div>
+
+      <button type="submit" class="btn btn--primary">LOG IN</button>
+    </form>
+  </div>
+</div>
     <header id="header">
-        <!-- <div class="header_body container">
-            <div class="header_body-socials">
-             <a href="/">
-                <img src="./assets/icons/header/icon_facebook.svg" alt="facebook_logo">
-            </a>
-            <a href="/">
-                <img src="./assets/icons/header/icon_twitter.svg" alt="twitter_logo">
-            </a>               
-            <a href="/">
-                <img src="./assets/icons/header/icon_instagram.svg" alt="instagram_logo">
-            </a>
-            </div>
-            <a href="/" class="header_body-logo">
-                <img src="./assets/icons/header/main_logo.svg" alt="main_logo">
-            </a>
-            <div class="header_body-icons">
-                <a href="/">
-                    <img src="./assets/icons/header/icon_user.svg" alt="user_icon">
-                </a>
-                <a href="/">
-                    <img src="./assets/icons/header/icon_shopping-cart.svg" alt="cart_icon">
-                </a>
-            </div>
-        </div>
-        <div class="header_menu container">
-            <nav class="header_menu-list">
-                <ul class="header_menu-items">
-                    <li class="header_menu-item">
-                        <a href="/" class="header_menu-link link-is-active">
-                            Home
-                        </a>
-                    </li>
-                    <li class="header_menu-item">
-                        <a href="/" class="header_menu-link">
-                            Catalog
-                        <img src="./assets/icons/header/arrow_dropdown.svg" alt="arrow">
-                        </a>
-                    </li>
-                    <li class="header_menu-item">
-                        <a href="/" id="about-btn" class="header_menu-link">
-                            About Us
-                        </a>
-                    </li>
-                    <li class="header_menu-item">
-                        <a href="/" class="header_menu-link">
-                            Contact Us
-                        </a>
-                    </li>
-                </ul>
-            </nav>
-        </div> -->
+
     </header>
     <main>
         <div id="content-page">
@@ -124,7 +105,7 @@
                         <h2 class="h2">Selected Products</h2>
                         <p>Duis vestibulum elit vel neque pharetra</p>
                     </div>
-                    <div class="card_block-container">
+                    <div class="card_block-container" data-js-selected>
 
                     </div>
                 </article>
@@ -148,7 +129,7 @@
                         <h2 class="h2">New Products Arrival</h2>
                         <p>Duis vestibulum elit vel neque pharetra</p>
                     </div>
-                    <div class="card_block-container">
+                    <div class="card_block-container" data-js-new-arrivals>
                         <div class="item"></div>
                     </div>
                 </article>
@@ -187,89 +168,7 @@
         </div>
     </main>
     <footer id="footer">
-        <!-- <div class="footer_benefits">
-            <div class="footer_benefits-inner container">
-                <h3 class="footer_benefits-title">Our Benefits</h3>
-                <div class="footer_benefits-wrapper">
-                <div class="footer_benefits-wrapper-item">
-                    <img src="./assets/icons/footer/benefits-item.svg" alt="logo">
-                    <p class="footer_benefits-wrapper-descr">Velit nisl sodales eget <br> donec quis. volutpat orci.</p>
-                </div>
-                <div class="footer_benefits-wrapper-item">
-                    <img src="./assets/icons/footer/benefits-item1.svg" alt="logo">
-                    <p class="footer_benefits-wrapper-descr">Dolor eu varius. Morbi <br> fermentum velit nisl.</p>
-                </div>
-                <div class="footer_benefits-wrapper-item">
-                    <img src="./assets/icons/footer/benefits-item2.svg" alt="logo">
-                    <p class="footer_benefits-wrapper-descr">Malesuada fames ac ante <br> ipsum primis in faucibus.</p>
-                </div>
-                <div class="footer_benefits-wrapper-item">
-                    <img src="./assets/icons/footer/benefits-item3.svg" alt="logo">
-                    <p class="footer_benefits-wrapper-descr">Nisl sodales eget donec <br> quis. volutpat orci. </p>
-                </div>
-                </div>
-            </div>
-        </div>
-        <div class="footer_contacts container">
-            <div class="footer_contacts-info">
-                <div class="footer_contacts-lists">
-                    <div class="footer_contacts-item">
-                        <h4 class="footer_contacts-title">About Us</h4>
-                        <ul class="footer_contacts-list">
-                            <li><a href="#">Organisation</a></li>
-                            <li><a href="#"></a>Partners</li>
-                            <li><a href="#"></a>Clients</li>
-                        </ul>
-                    </div>
-                    <div class="footer_contacts-item">
-                        <h4 class="footer_contacts-title">Interesting Links</h4>
-                        <ul class="footer_contacts-list">
-                            <li><a href="#">Photo Gallery</a></li>
-                            <li><a href="#"></a>Our Team</li>
-                            <li><a href="#"></a>Socials</li>
-                        </ul>
-                    </div>
-                    <div class="footer_contacts-item">
-                        <h4 class="footer_contacts-title">Achievements</h4>
-                        <ul class="footer_contacts-list">
-                            <li><a href="#">Winning Awards</a></li>
-                            <li><a href="#"></a>Press</li>
-                            <li><a href="#"></a>Our Amazing Clients</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="footer_contacts-shipping">
-                  <h4>Shipping Information</h4>
-                  <p class="footer_contacts-text">Nulla eleifend pulvinar purus, molestie euismod odio imperdiet ac. Ut sit amet erat nec nibh rhoncus varius in non lorem. Donec interdum, lectus in convallis pulvinar, enim elit porta sapien, vel finibus erat felis sed neque. Etiam aliquet neque sagittis erat tincidunt aliquam. </p>  
-                </div>
-            </div>
-            <div class="footer_contacts-contact">
-                <div class="footer_contacts-descr">
-                  <h4>Contact Us</h4>
-                  <p class="footer_contacts-text">Bendum dolor eu varius. Morbi fermentum velitsodales egetonec. volutpat orci. Sed ipsum felis, tristique egestas et, convallis ac velitn consequat nec luctus.</p>  
-                </div>
-                <div class="footer_contacts-block">
-                    <div class="footer_contacts-unit">
-                        <img src="./assets/icons/footer/icon-phone.svg" alt="phone_icon">
-                        <p>Phone: (+63) 236 6322</p>
-                    </div>
-                    <div class="footer_contacts-unit">
-                        <img src="./assets/icons/footer/icon-email.svg" alt="email_icon">
-                        <p>public@news.com</p>
-                    </div>
-                    <div class="footer_contacts-unit">
-                        <img src="./assets/icons/footer/icon-clock.svg" alt="clock_icon">
-                        <p>Mon - Fri: 10am - 6pm <br>Sat - Sun: 10am - 6pm</p>
-                    </div>
-                    <div class="footer_contacts-unit">
-                        <img src="./assets/icons/footer/icon-location.svg" alt="location_icon">
-                        <p>639 Jade Valley, <br>Washington Dc</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <small>© Copyright 2025</small> -->
+
     </footer>
-    <!-- <script type="module" src="./js/main.js"></script> -->
 </body>
 </html>

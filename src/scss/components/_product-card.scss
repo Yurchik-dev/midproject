@@ -25,15 +25,10 @@
 
     &-price {
         @include fontParams(rem(19), 700, var(--color-grey));
-        // font-weight: 700;
-        // font-size: rem(19);
-        // color: var(--color-grey);
     }
 
-    ::after {
+    &-sale {
         @include flex-center;
-
-        content: 'SALE';
         position: absolute;
         padding: rem(6) rem(10);
         width: rem(54);
@@ -45,4 +40,10 @@
         font-weight: 700;
         font-size: rem(12);
     }
+
+    // ::after {
+
+    //     content: 'SALE';
+
+    // }
 }

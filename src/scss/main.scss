@@ -68,7 +68,7 @@ p {
 }
 
 input, select {
-    outline-color: var(--color-grey);
+    outline-color: var(--details-color-main);
 }
 
 button {
@@ -78,6 +78,10 @@ button {
 .container {
     max-width: var(--container-width);
     margin-inline: auto;
+}
+
+.no-scroll {
+    overflow: hidden;
 }
 
 .h1 {
@@ -260,6 +264,14 @@ button {
 // additional class modificators
 
 // for customer section
+
+.card_block-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: rem(40);
+}
+
 .grid-3-col {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -287,6 +299,7 @@ button {
         color: var(--details-color-main);
     }
 }
+
 
 
 

@@ -1,0 +1,141 @@
+@use 'sass:math';
+@use '../abstracts/mixins' as *;
+@use '../abstracts/variables';
+
+.product_details {
+
+    padding-top: rem(38);
+
+    &-main {
+        display: flex;
+        justify-content: space-between;
+        gap: rem(43);
+    }
+
+    &-images {
+
+        @include flex-row-gap(10);
+        
+        & img {
+            max-width: none;
+        }
+    }
+
+    &-minimages {
+        display: flex;
+        column-gap: rem(15);
+    }
+
+    &-head {
+        @include flex-row-gap(15);
+
+        & h3 {
+            font-size: rem(30);
+            line-height: 1.7;
+        }
+
+        & p {
+            font-size: rem(20);
+            font-weight: 700;
+            color: var(--text-color-main);
+        }
+    }
+    
+    &-reviews {
+        display: flex;
+        align-items: center;
+        column-gap: rem(15);
+        
+        & p {
+            font-size: rem(13);
+        }
+    }
+
+    &-descr {
+        @include flex-row-gap(40);
+        padding-block: rem(40) rem(40);
+    }
+
+    &-selects {
+        @include flex-row-gap(30);
+        padding-bottom: rem(40);
+    }
+
+    &-options {
+        display: flex;
+        column-gap: rem(12);
+        align-items: stretch;
+
+        & > button {
+            font-size: 17px;
+            justify-content: center;
+            flex-grow: 1;
+        }
+    }
+
+    &-cart {
+        @include flex-row-gap(60);
+
+    }
+
+    &-counter {
+        display: flex;
+        column-gap: rem(25);
+        padding: rem(12) rem(20);
+        border: 1px solid var(--details-color-main);
+        font-weight: 700;
+        font-size: 25px;
+        color: var(--color-grey-counter);
+
+        & button {
+            border: none;
+            background-color: transparent;
+            font-weight: 700;
+            font-size: 25px;
+            color: var(--color-grey-counter);
+        }
+    }
+
+    &-payment {
+        display: flex;
+        align-items: center;    
+        column-gap: rem(20);
+    }
+
+
+}
+
+.select_wrapper {
+    @include flex-row-gap(14);
+
+    & select {
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none; 
+
+        height: rem(38);
+        padding-inline: rem(14) rem(43);
+        background: url(./assets/icons/catalog/select_arrow.svg) no-repeat right rem(14) center;
+        cursor: pointer;
+        border: rem(2) solid #d9d9d9;
+        color: inherit;
+        font-family: inherit;
+        font-size: rem(16);
+    }
+}
+
+.select_header {
+    font-weight: 700;
+}
+
+.product_tabs {
+
+    &-header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        column-gap: rem(130);
+    }
+
+}
+

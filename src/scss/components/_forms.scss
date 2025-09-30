@@ -1,0 +1,82 @@
+@use 'sass:math';
+@use '../abstracts/mixins' as *;
+@use '../abstracts/variables';
+
+
+.contact_form {
+    @include flex-row-gap(24);
+    flex-grow: 1;
+
+    & button {
+        align-self: flex-start;
+        font-size: rem(12);
+        padding: rem(12) rem(28);
+    }
+
+    &-group {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        flex-grow: 1;
+        border: none;
+
+        & label {
+            display: flex;
+            flex-direction: column;
+            gap: rem(8);
+
+            & p {
+                font-size: rem(18);
+                font-weight: 700;
+                color: var(--text-color-main);
+
+                & span {
+                    color: var(--details-color-main);
+                }
+            }
+
+            & input {
+                height: rem(42);
+                border: rem(2) solid #d9d9d9;
+                outline-color: var(--details-color-main);
+            }
+
+            & textarea {
+                resize: none;
+                height: rem(117);
+                border: rem(2) solid #d9d9d9;
+                outline-color: var(--details-color-main);
+            }
+
+        }
+    }
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100; 
+    
+    &_overlay {
+        position: absolute;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    &_content {
+        padding: rem(60) rem(70) rem(47) rem(70);
+        z-index: 1;
+        background-color: var(--color-white);
+    }
+
+    &_form {
+        @include flex-row-gap(30);
+    }
+}
+
+.modal-is-active {
+    display: flex;
+}
