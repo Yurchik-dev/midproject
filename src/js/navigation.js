@@ -1,7 +1,7 @@
 import { allProductsItems, filteredData, filterBlocksAttribute, getProductItem } from "./loadingData.js";
 import { renderCard, renderCatalog, renderProductDetails, renderSelected } from "./render.js";
 import { headerLinksNavigation, clickOnProductCard } from "./eventHandlers.js";
-import { openModalWindow } from "./modalWindow.js";
+import { modalWindow } from "./modalWindow.js";
 
 export async function getPages() {
     
@@ -14,11 +14,10 @@ export async function getPages() {
 
     window.addEventListener('popstate', (e) => {
         let page = e.state?.page || 'index'
-        
-        
         loadPage(page, contentBlock)
     })
-    loadComponent('header', header)
+    await loadComponent('header', header)
+    modalWindow()
     loadComponent('footer', footer)
 }
 
@@ -47,7 +46,6 @@ export async function loadComponent(componentName, container) {
         let url = `./components/${componentName}.html`
         await getContent(url, container)
         headerLinksNavigation()
-        openModalWindow()
     }
 
 export async function getContent(url, container, pageName, id = null) {

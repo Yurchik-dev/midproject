@@ -123,6 +123,7 @@ video {
 }
 .button {
   display: inline-flex;
+  justify-content: center;
   background-color: var(--details-color-main);
   padding: 1.125rem 1.25rem;
   color: var(--color-white);
@@ -176,8 +177,6 @@ video {
 }
 .contact_form-group label input {
   height: 2.625rem;
-  border: 0.125rem solid #d9d9d9;
-  outline-color: var(--details-color-main);
 }
 .contact_form-group label textarea {
   resize: none;
@@ -187,11 +186,15 @@ video {
 }
 
 .modal {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
   position: fixed;
   inset: 0;
-  display: none;
+  display: flex;
   align-items: center;
   justify-content: center;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
   z-index: 100;
 }
 .modal_overlay {
@@ -200,18 +203,88 @@ video {
   background-color: rgba(0, 0, 0, 0.5);
 }
 .modal_content {
+  position: relative;
+  width: 40%;
+  max-width: 37.5rem;
   padding: 3.75rem 4.375rem 2.9375rem 4.375rem;
-  z-index: 1;
   background-color: var(--color-white);
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 1;
 }
 .modal_form {
   display: flex;
   flex-direction: column;
   row-gap: 1.875rem;
 }
+.modal_close {
+  position: absolute;
+  padding: 0.625rem;
+  margin-top: 1.25rem;
+  margin-right: 1.25rem;
+  right: 0;
+  top: 0;
+}
+
+.form_group {
+  display: flex;
+  flex-direction: column;
+  row-gap: 0.5rem;
+}
+.form_group input {
+  padding-block: 0.8125rem;
+}
+.form_group-input {
+  position: relative;
+  width: 100%;
+  display: inline-flex;
+}
+.form_group-input input {
+  width: 100%;
+  padding-right: 2.5rem;
+}
+.form_group-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.form_group span {
+  color: var(--details-color-main);
+}
+.form_options {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  column-gap: 1rem;
+  row-gap: 0.5rem;
+}
+.form_link {
+  font-weight: 700;
+  color: var(--details-color-main);
+}
+.form_checkbox {
+  display: flex;
+  gap: 0.5rem;
+  color: var(--color-grey);
+}
 
 .modal-is-active {
-  display: flex;
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-is-active .modal_content {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .product_card {
@@ -902,6 +975,7 @@ small {
 
 html, body {
   height: 100%;
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -942,6 +1016,12 @@ p {
   font-size: 1.0625rem;
   line-height: 1.5;
   color: var(--color-grey);
+}
+
+input {
+  color: var(--color-grey);
+  font-size: 1.125rem;
+  border: 0.125rem solid #d9d9d9;
 }
 
 input, select {

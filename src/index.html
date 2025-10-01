@@ -10,33 +10,55 @@
 </head>
 <body>
     <div class="modal" id="login-modal" data-js-modal>
-  <div class="modal_overlay"></div>
+  <div class="modal_overlay" data-js-modal-overlay></div>
 
 
   <div class="modal_content">
-    <button class="modal_close" aria-label="close">×</button>
-
+    <button class="modal_close button-clear" aria-label="close" data-js-modal-close>
+        <img 
+            src="../dist/assets/icons/header/close-icon.svg" 
+            alt="close-icon"
+            width="24"
+            height="24"
+            >
+    </button>
+    
     <form class="modal_form">
 
       <div class="form_group">
-        <label for="email">Email <span>*</span></label>
-        <input type="email" id="email" name="email" required />
+        <label for="modal-email">Email <span>*</span></label>
+        <input type="email" id="modal-email" name="modal-email" required />
       </div>
 
-      <div class="form__group">
-        <label for="password">Password <span>*</span></label>
-        <input type="password" id="password" name="password" required />
+      <div class="form_group">
+        <label for="modal-password">Password <span>*</span></label>
+            <div class="form_group-input">
+                <input type="password" id="modal-password" name="modal-password" required />
+                    <button 
+                        type="button" 
+                        class="form_group-icon" 
+                        id="togglePassword"
+                        data-js-button-password
+                        >
+                        <img 
+                            src="../dist/assets/icons/header/icon-eye.svg" 
+                            alt="icon-password" 
+                            width="24"
+                            height="24" 
+                            />
+                    </button>
+            </div>
       </div>
 
-      <div class="form__options">
-        <label class="checkbox">
+      <div class="form_options">
+        <label class="form_checkbox">
           <input type="checkbox" name="remember" />
           Remember me
         </label>
-        <a href="#" class="form__link">Forgot Your Password?</a>
+        <a href="#" class="form_link">Forgot Your Password?</a>
       </div>
 
-      <button type="submit" class="btn btn--primary">LOG IN</button>
+      <button type="submit" class="button">LOG IN</button>
     </form>
   </div>
 </div>
