@@ -1,9 +1,9 @@
-// import { renderCard } from "./loadingData.js"
-   
+import { pagination } from "./pagination.js"
    
 export function renderCatalog(products) {
     let container = document.querySelector('.catalog_container')
-    products.map(productItem => renderCard(productItem, container))
+    pagination(products, container)
+    // products.map(productItem => renderCard(productItem, container))
 }
 
 export function renderCard(element, container) {

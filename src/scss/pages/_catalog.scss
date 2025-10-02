@@ -26,7 +26,7 @@
 
         height: rem(38);
         padding-inline: rem(14) rem(43);
-        background: url(./assets/icons/catalog/select_arrow.svg) no-repeat right rem(14) center;
+        background: url(../src/assets/icons/catalog/select_arrow.svg) no-repeat right rem(14) center;
         cursor: pointer;
         border: rem(2) solid #d9d9d9;
         color: inherit;
@@ -54,7 +54,7 @@
 .catalog_search {
         padding-inline: rem(14) rem(43);
         height: rem(38);
-        background: url(./assets/icons/catalog/zoom-icon.svg) no-repeat right rem(14) center;
+        background: url(../src/assets/icons/catalog/zoom-icon.svg) no-repeat right rem(14) center;
         cursor: pointer;
         border: rem(2) solid #d9d9d9;
 
@@ -86,5 +86,18 @@
             font-size: rem(15);
             color: var(--text-color-main);
         }
+    }
+}
+
+.catalog_pagination {
+    @include flex-center;
+    justify-content: space-between;
+    column-gap: 1rem;
+
+    &-buttons {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        column-gap: .5rem; 
     }
 }

@@ -17,7 +17,7 @@ small {
     padding-bottom: rem(46);
 
     &_benefits {
-        background: var(--color-grey) url('./assets/icons/footer/vector_lines.svg') repeat-y top center;
+        background: var(--color-grey) url('../src/assets/icons/footer/vector_lines.svg') repeat-y top center;
         
         &-inner {
             @include flex-row-gap(32);

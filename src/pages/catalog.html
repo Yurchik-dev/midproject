@@ -3,8 +3,10 @@
     <div class="catalog_inner container">
         <div class="catalog_main">
             <div class="catalog_main-filters">
-                <span class="catalog_pagination-info">Showing 1-12 Of 
-                    <span class="catalog_pagination-total">15</span> 
+                <span class="catalog_pagination-info">Showing 
+                    <span data-pagination-start>1</span> -
+                    <span data-pagination-end>12</span> Of 
+                    <span data-pagination-total>15</span> 
                     Results
                 </span>
                 <select name="default" id="default" class="catalog_main-select">
@@ -18,8 +20,12 @@
             <div class="catalog_container">
 
             </div>
-            <div>
-                123... next
+            <div class="catalog_pagination">
+                <button class="button button-inverted" data-js-navigation-prev>PREV</button>
+                <div class="catalog_pagination-buttons" data-js-pagination-buttons>
+
+                </div>
+                <button class="button button-inverted" data-js-navigation-next>NEXT</button>
             </div>
         </div>
         <aside class="catalog_aside">

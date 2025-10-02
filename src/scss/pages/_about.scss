@@ -9,7 +9,7 @@
 .about_hero {
     &-inner {
         @include flex-row-gap(20);
-        @include backgroundImage('./assets/images/about-img/about_hero.png');
+        @include backgroundImage('../src/assets/images/about-img/about_hero.png');
         @include contentAboveBackground;
     }
 }
@@ -74,7 +74,7 @@
 .contact_hero {
     &-inner {
         @include flex-row-gap(20);
-        @include backgroundImage('./assets/images/contact-img/contact_hero.png');
+        @include backgroundImage('../src/assets/images/contact-img/contact_hero.png');
         @include contentAboveBackground;
     }
 }

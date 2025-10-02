@@ -1,7 +1,8 @@
-import { allProductsItems, filteredData, filterBlocksAttribute, getProductItem } from "./loadingData.js";
-import { renderCard, renderCatalog, renderProductDetails, renderSelected } from "./render.js";
+import { allProductsItems, filteredData, filterBlocksAttribute, getProductItem, getData} from "./loadingData.js";
+import { renderCatalog, renderProductDetails, renderSelected } from "./render.js";
 import { headerLinksNavigation, clickOnProductCard } from "./eventHandlers.js";
 import { modalWindow } from "./modalWindow.js";
+import { tabFunction } from "./tabs.js";
 
 export async function getPages() {
     
@@ -10,8 +11,11 @@ export async function getPages() {
     let footer = document.querySelector('#footer');
     let {page, id} = getParamsFromUrl()
 
-    loadPage(page, contentBlock, id)
+    
+    await loadPage(page, contentBlock, id)
 
+    // contentBlock.classList.add('is-loaded')
+    
     window.addEventListener('popstate', (e) => {
         let page = e.state?.page || 'index'
         loadPage(page, contentBlock)
@@ -60,6 +64,7 @@ export async function getContent(url, container, pageName, id = null) {
             
             if(pageName === 'catalog') {
                 renderCatalog(allProductsItems)
+                
             }
 
             if(pageName === 'index') {
@@ -71,6 +76,7 @@ export async function getContent(url, container, pageName, id = null) {
 
             if(pageName === 'product-details-template') {
                 renderProductDetails(getProductItem(id))
+                tabFunction()
                 let likelyProductsContainer = document.querySelector('[data-js-favorite]')
                 renderSelected(filteredData(filterBlocksAttribute.selectCategory), likelyProductsContainer)
             }

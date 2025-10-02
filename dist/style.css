@@ -17,7 +17,7 @@
   --border-bottom-line: 0.125rem solid var(--details-color-main);
   --border-focus: 0.125rem solid var(--color-light-grey);
   --container-width: 81.25rem;
-  --transition-duration: 0.2s;
+  --transition-duration: 0.3s;
 }
 
 *,
@@ -46,77 +46,77 @@ video {
 
 @font-face {
   font-family: "Montserrat";
-  src: url(./assets/fonts/Montserrat_regular.ttf) format("truetype");
+  src: url(../src/assets/fonts/Montserrat_regular.ttf) format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Montserrat";
-  src: url(./assets/fonts/Montserrat_semiBold.ttf) format("truetype");
+  src: url(../src/assets/fonts/Montserrat_semiBold.ttf) format("truetype");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Montserrat";
-  src: url(./assets/fonts/Montserrat_bold.ttf) format("truetype");
+  src: url(../src/assets/fonts/Montserrat_bold.ttf) format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Montserrat";
-  src: url(./assets/fonts/Montserrat_black.ttf) format("truetype");
+  src: url(../src/assets/fonts/Montserrat_black.ttf) format("truetype");
   font-weight: 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Inter";
-  src: url(./assets/fonts/Inter_regular.ttf) format("truetype");
+  src: url(../src/assets/fonts/Inter_regular.ttf) format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Inter";
-  src: url(./assets/fonts/Inter_bold.ttf) format("truetype");
+  src: url(../src/assets/fonts/Inter_bold.ttf) format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Helvetica Neue";
-  src: url(./assets/fonts/Helvetica_roman.woff2) format("woff2");
+  src: url(../src/assets/fonts/Helvetica_roman.woff2) format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Helvetica Neue";
-  src: url(./assets/fonts/Helvetica_medium.woff2) format("woff2");
+  src: url(../src/assets/fonts/Helvetica_medium.woff2) format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Helvetica Neue";
-  src: url(./assets/fonts/Helvetica_bold.woff2) format("woff2");
+  src: url(../src/assets/fonts/Helvetica_bold.woff2) format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "SF Pro Display";
-  src: url(./assets/fonts/SF_bold.woff2) format("woff2");
+  src: url(../src/assets/fonts/SF_bold.woff2) format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "SF Compact Rounded";
-  src: url(./assets/fonts/SF_compact_rounded.ttf) format("truetype");
+  src: url(../src/assets/fonts/SF_compact_rounded.ttf) format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -142,6 +142,34 @@ video {
 .button-clear {
   border: none;
   background-color: transparent;
+}
+
+.pagination_button {
+  width: 1.875rem;
+  height: 1.875rem;
+  border: none;
+  border-radius: 0.375rem;
+  background: transparent;
+  font-family: var(--second-font);
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--text-color-main);
+}
+
+.button-is-active {
+  width: 2.5rem;
+  height: 2.5rem;
+  background: var(--details-color-main);
+  color: var(--color-white);
+}
+
+.button-inverted {
+  border: 0.125rem solid var(--details-color-main);
+  background-color: var(--color-white);
+  font-weight: 700;
+  font-size: 0.6875rem;
+  color: var(--text-color-main);
+  border-radius: 0.375rem;
 }
 
 .contact_form {
@@ -396,7 +424,7 @@ small {
   padding-bottom: 2.875rem;
 }
 .footer_benefits {
-  background: var(--color-grey) url("./assets/icons/footer/vector_lines.svg") repeat-y top center;
+  background: var(--color-grey) url("../src/assets/icons/footer/vector_lines.svg") repeat-y top center;
 }
 .footer_benefits-inner {
   display: flex;
@@ -485,7 +513,7 @@ small {
   display: flex;
   flex-direction: column;
   row-gap: 1.25rem;
-  background-image: url("./assets/images/about-img/about_hero.png");
+  background-image: url("../src/assets/images/about-img/about_hero.png");
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;
@@ -565,7 +593,7 @@ small {
   display: flex;
   flex-direction: column;
   row-gap: 1.25rem;
-  background-image: url("./assets/images/contact-img/contact_hero.png");
+  background-image: url("../src/assets/images/contact-img/contact_hero.png");
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;
@@ -638,7 +666,7 @@ small {
   display: flex;
   flex-direction: column;
   row-gap: 1.25rem;
-  background-image: url("./assets/images/cart-img/cart_hero.png");
+  background-image: url("../src/assets/images/cart-img/cart_hero.png");
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;
@@ -795,7 +823,7 @@ small {
   -moz-appearance: none;
   height: 2.375rem;
   padding-inline: 0.875rem 2.6875rem;
-  background: url(./assets/icons/catalog/select_arrow.svg) no-repeat right 0.875rem center;
+  background: url(../src/assets/icons/catalog/select_arrow.svg) no-repeat right 0.875rem center;
   cursor: pointer;
   border: 0.125rem solid #d9d9d9;
   color: inherit;
@@ -823,7 +851,7 @@ small {
 .catalog_search {
   padding-inline: 0.875rem 2.6875rem;
   height: 2.375rem;
-  background: url(./assets/icons/catalog/zoom-icon.svg) no-repeat right 0.875rem center;
+  background: url(../src/assets/icons/catalog/zoom-icon.svg) no-repeat right 0.875rem center;
   cursor: pointer;
   border: 0.125rem solid #d9d9d9;
 }
@@ -850,6 +878,20 @@ small {
 .catalog_best-descr p {
   font-size: 0.9375rem;
   color: var(--text-color-main);
+}
+
+.catalog_pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1rem;
+}
+.catalog_pagination-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 0.5rem;
 }
 
 .product_details {
@@ -954,7 +996,7 @@ small {
   -moz-appearance: none;
   height: 2.375rem;
   padding-inline: 0.875rem 2.6875rem;
-  background: url(./assets/icons/catalog/select_arrow.svg) no-repeat right 0.875rem center;
+  background: url(../src/assets/icons/catalog/select_arrow.svg) no-repeat right 0.875rem center;
   cursor: pointer;
   border: 0.125rem solid #d9d9d9;
   color: inherit;
@@ -971,6 +1013,29 @@ small {
   align-items: center;
   justify-content: center;
   column-gap: 8.125rem;
+  padding-bottom: 1.875rem;
+}
+.product_tabs-button {
+  display: flex;
+  flex-direction: column;
+  row-gap: 0.625rem;
+  position: relative;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  padding-bottom: 0.625rem;
+}
+.product_tabs-button::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background-color: var(--details-color-main);
+  width: 0;
+  height: 0.125rem;
+}
+.product_tabs-button.tab-is-active::after {
+  transition: all 0.3s ease;
+  width: 100%;
 }
 
 html, body {
@@ -1039,6 +1104,12 @@ button {
 
 .no-scroll {
   overflow: hidden;
+}
+
+.visually-hidden {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .h1 {
@@ -1126,7 +1197,7 @@ button {
   width: 100%;
   max-width: 40.375rem;
   aspect-ratio: 646/566;
-  background-image: url(./assets/images/homepage-img/homepage_discount.png);
+  background-image: url(../src/assets/images/homepage-img/homepage_discount.png);
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;
@@ -1165,7 +1236,7 @@ button {
 }
 
 .banner_inner {
-  background-image: url("./assets/images/homepage-img/homepage_offer.png");
+  background-image: url("../src/assets/images/homepage-img/homepage_offer.png");
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;

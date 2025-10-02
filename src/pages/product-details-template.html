@@ -122,42 +122,40 @@
 
 <section class="product_tabs">
     <div class="product_tabs-inner container">
-        <div class="product_tabs-header" role="tablist">
-            <a 
-                href="#" 
-                class="product_tabs-tab tab-is-active"
+        <div class="product_tabs-header" role="tablist" data-js-tab-buttons>
+            <button 
+                type="button"
+                class="product_tabs-button tab-is-active button-clear "
                 id="tab-1"
                 role="tab"
                 aria-controls="tabpanel-1"
-                data-js-tabs-link
+                data-js-tabs-button
                 aria-selected="true"
                 >DETAILS
-            </a>
-            <a 
-                href="#" 
-                class="product_tabs-tab"
+        </button>
+            <button
+                class="product_tabs-button button-clear"
                 id="tab-2"
                 role="tab"
                 aria-controls="tabpanel-2"
-                data-js-tabs-link
+                data-js-tabs-button
                 aria-selected="false"
                 >REVIEWS
-            </a>
-            <a 
-                href="#" 
-                class="product_tabs-tab"
+    </button>
+            <button
+                class="product_tabs-button button-clear"
                 id="tab-3"
                 role="tab"
                 aria-controls="tabpanel-3"
-                data-js-tabs-link
+                data-js-tabs-button
                 aria-selected="false"
                 >SHIPPING POLICY
-            </a>
+    </button>
             <!-- <button class="product_tabs-tab tab-is-active" role="tab">DETAILS</button>
             <button class="product_tabs-tab" role="tab">REVIEWS</button>
             <button class="product_tabs-tab" role="tab">SHIPPING POLICY</button> -->
         </div>
-        <div class="product_tabs-content">
+        <div class="product_tabs-content" data-js-content-block> 
             <p 
                 class="product_tabs-details" 
                 role="tabpanel" 
@@ -178,6 +176,7 @@
                 class="product_tabs-reviews" 
                 role="tabpanel" 
                 id="tabpanel-2"
+                hidden
                 data-js-tabs-content
                 >
                 <div class="product_tabs-history">
@@ -231,6 +230,7 @@
                 class="product_tabs-shipping" 
                 role="tabpanel" 
                 id="tabpanel-3"
+                hidden
                 data-js-tabs-content
                 >
                 <h2>Privacy Policy</h2>

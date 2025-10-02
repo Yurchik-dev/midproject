@@ -25,8 +25,6 @@ export let filteredData = (attribute) => {
 }
 
 export let getProductItem = (id) => {
-    console.log(allProductsItems.find(item => item.id === id));
-    
     return allProductsItems.find(item => item.id === id)
 }
 

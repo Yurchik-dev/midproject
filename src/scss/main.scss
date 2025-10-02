@@ -82,6 +82,15 @@ button {
     outline-color: var(--color-light-grey);
 }
 
+// #content-page {
+//   opacity: 0;
+//   transition: opacity 0.3s;
+// }
+
+// #content-page.is-loaded {
+//   opacity: 1;
+// }
+
 .container {
     max-width: var(--container-width);
     margin-inline: auto;
@@ -89,6 +98,10 @@ button {
 
 .no-scroll {
     overflow: hidden;
+}
+
+.visually-hidden {
+    @include visually-hidden;
 }
 
 .h1 {
@@ -187,7 +200,7 @@ button {
             width: 100%;
             max-width: rem(646);
             aspect-ratio: 646 / 566;
-            background-image: url(./assets/images/homepage-img/homepage_discount.png);
+            background-image: url(../src/assets/images/homepage-img/homepage_discount.png);
             background-repeat: no-repeat;
             background-position: center center;
             background-size: cover;
@@ -232,7 +245,7 @@ button {
 
 .banner_inner {
 
-    @include backgroundImage('./assets/images/homepage-img/homepage_offer.png');
+    @include backgroundImage('../src/assets/images/homepage-img/homepage_offer.png');
 
     position: relative;
     width: 100%;

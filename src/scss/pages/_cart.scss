@@ -5,7 +5,7 @@
 .cart_hero {
     &-inner {
         @include flex-row-gap(20);
-        @include backgroundImage('./assets/images/cart-img/cart_hero.png');
+        @include backgroundImage('../src/assets/images/cart-img/cart_hero.png');
         @include contentAboveBackground;
         height: rem(230);
     }

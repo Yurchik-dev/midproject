@@ -26,5 +26,33 @@
     background-color: transparent;
 }
 
+.pagination_button {
+    width: rem(30);
+    height: rem(30);
+    border: none;
+    border-radius: rem(6);
+    background: transparent;
+    font-family: var(--second-font);
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--text-color-main);
+}
+
+.button-is-active {
+    width: rem(40);
+    height: rem(40);
+    background: var(--details-color-main);
+    color: var(--color-white);
+}
+
+.button-inverted {
+    border: rem(2) solid var(--details-color-main);
+    background-color: var(--color-white);
+    font-weight: 700;
+    font-size: rem(11);
+    color: var(--text-color-main);
+    border-radius: rem(6);
+}
+
 
 
