@@ -7,7 +7,7 @@
 .product_card {
     position: relative;
     @include flex-row-gap(25);
-    justify-content: center;
+    justify-content: space-between;
     max-width: rem(296);
     padding-bottom: rem(50);
 

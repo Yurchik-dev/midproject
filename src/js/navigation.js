@@ -1,25 +1,30 @@
-import { allProductsItems, filteredData, filterBlocksAttribute, getProductItem, getData} from "./loadingData.js";
-import { renderCatalog, renderProductDetails, renderSelected } from "./render.js";
-import { headerLinksNavigation, clickOnProductCard } from "./eventHandlers.js";
+import { allProductsItems, filteredData, filterBlocksAttribute, getProductItem} from "./loadingData.js";
+import { renderCatalog, renderProductDetails, renderSelected, renderCartItem } from "./render.js";
+import { headerLinksNavigation, clickOnProductCard, addToCartButton } from "./eventHandlers.js";
 import { modalWindow } from "./modalWindow.js";
 import { tabFunction } from "./tabs.js";
+import { carousel } from "./carousel.js";
 
 export async function getPages() {
     
-    let contentBlock = document.querySelector('#content-page');
-    let header = document.querySelector('#header');
-    let footer = document.querySelector('#footer');
+    let contentBlock = document.querySelector('#content-page')
+    let header = document.querySelector('#header')
+    let footer = document.querySelector('#footer')
     let {page, id} = getParamsFromUrl()
 
-    
-    await loadPage(page, contentBlock, id)
+    // завантаження сторінки при релоаді
+    await loadPage(page, contentBlock, id) 
 
     // contentBlock.classList.add('is-loaded')
-    
+    // зміна сторінок при навігації назад/вперед
     window.addEventListener('popstate', (e) => {
+        console.log(e.state.page);
+        console.log(e.state);
+        
         let page = e.state?.page || 'index'
         loadPage(page, contentBlock)
     })
+    // завантаження компонентів
     await loadComponent('header', header)
     modalWindow()
     loadComponent('footer', footer)
@@ -34,10 +39,12 @@ export async function getPages() {
     }
 
 export async function loadPage(pageName, container, id = null) {
+        
         let url = pageName === 'index' ? `./${pageName}.html` : `./pages/${pageName}.html`
         await getContent(url, container, pageName, id)
         changeHistoryState(pageName, id)
         clickOnProductCard()
+        addToCartButton()
     }
 
     function changeHistoryState(urlPath, id = null) {
@@ -61,13 +68,36 @@ export async function getContent(url, container, pageName, id = null) {
 
             let component = await response.text()
             container.innerHTML = component
+
+            // switch (pageName) {
+            //     case 'index':
+            //         carousel()
+            //         let selectContainer = document.querySelector('[data-js-selected]')
+            //         let newProductsContainer = document.querySelector('[data-js-new-arrivals]')
+            //         renderSelected(filteredData(filterBlocksAttribute.selectCategory), selectContainer)
+            //         renderSelected(filteredData(filterBlocksAttribute.similarModels), newProductsContainer)
+            //         break;
+            //     case 'catalog':
+            //         renderCatalog(allProductsItems)
+            //         break;
+            //     case 'product-details-template':
+            //         renderProductDetails(getProductItem(id))
+            //         tabFunction()
+            //         let likelyProductsContainer = document.querySelector('[data-js-favorite]')
+            //         renderSelected(filteredData(filterBlocksAttribute.selectCategory), likelyProductsContainer)
+            //     case 'cart':
+            //         console.log('this is cart')
+            //         cart(5)
+            //     default:
+            //         break;
+            // }
             
             if(pageName === 'catalog') {
                 renderCatalog(allProductsItems)
-                
             }
 
             if(pageName === 'index') {
+                carousel()
                 let selectContainer = document.querySelector('[data-js-selected]')
                 let newProductsContainer = document.querySelector('[data-js-new-arrivals]')
                 renderSelected(filteredData(filterBlocksAttribute.selectCategory), selectContainer)
@@ -80,9 +110,14 @@ export async function getContent(url, container, pageName, id = null) {
                 let likelyProductsContainer = document.querySelector('[data-js-favorite]')
                 renderSelected(filteredData(filterBlocksAttribute.selectCategory), likelyProductsContainer)
             }
+            if(pageName === 'cart') {
+                renderCartItem()
+            }
 
             } catch(e) {
-                container.innerHTML = 'Oooopss... Sorry, something went wrong'
+                container.innerHTML = `
+                <h2>Oooopss... Sorry, something went wrong</h2>
+                `
                 console.log(e);
             }
     }

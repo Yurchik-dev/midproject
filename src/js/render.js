@@ -1,9 +1,9 @@
-import { pagination } from "./pagination.js"
+import { pagination } from "./pagination.js";
+import { calculateSum, clearCart, shoppingContinue, deleteFromCart } from "./cart.js";
    
 export function renderCatalog(products) {
     let container = document.querySelector('.catalog_container')
     pagination(products, container)
-    // products.map(productItem => renderCard(productItem, container))
 }
 
 export function renderCard(element, container) {
@@ -25,7 +25,7 @@ export function renderCard(element, container) {
         <div class="product_card-describe">
             <p class="product_card-name">${element.name}</p>
             <p class="product_card-price">$${element.price}</p>
-            <button class="button button-cart">Add To Cart</button>
+            <button class="button button-cart" data-js-add-cart-button>Add To Cart</button>
         </div>`
 
     container.appendChild(card)
@@ -45,14 +45,69 @@ export function renderSelected(products, container) {
     if (container) products.map(productItem => renderCard(productItem, container))
 }
 
-// export function renderProductDetails() {
-//     let productName = document.querySelector('[data-js-product-name]')
-//     let productPrice = document.querySelector('[data-js-product-price]')
-//     let productImage = document.querySelector('[data-js-product-image]')
+export function renderCartItem() {
+    let container = document.querySelector('[data-js-cart-container]')
+    let clearButton = document.querySelector('[data-js-clear-cart-button]')
+    let continueButton = document.querySelector('[data-js-shopping-button]')
+    // let decrementButton = document.querySelector
 
-//     console.log(productImage, productName, productPrice);
-    
-// }
+    let elements = JSON.parse(localStorage.getItem('cart')) || []
+
+    if(elements.length <= 0) {
+        container.innerHTML = `
+        <p>Your cart is empty. Use the catalog to add new items.</p>
+        <img src="./assets/icons/cart_page/empty-cart.png" alt="empty-cart-item">
+        `
+    } else {
+        container.innerHTML = ''
+            elements.forEach(element => {
+                let cartItem = document.createElement('div')
+                    cartItem.classList.add('cart_main-items')
+
+                    let total = element.price * element.quantity
+                    cartItem.innerHTML = `
+                        <a id="${element.id}" href="id=${element.id}" class="cart_main-image product_card-link">
+                            <img src="./assets/images/${element.image}" alt="product_item-${element.id}">
+                        </a>
+                        <div class="cart_main-name">
+                            ${element.name}
+                        </div>
+                        <div class="cart_main-price">
+                            $${element.price}
+                        </div>
+                        <div class="cart_main-quantity">
+                            <button class="cart_decrease" data-js-item-decrement> - </button>
+                            <output class="cart_value">${element.quantity}</output>
+                            <button class="cart_increase" data-js-item-increment> + </button>
+                        </div>
+                        <div class="cart_main-total">
+                            $${total}
+                        </div>
+                        <button class="cart_main-removeItem" data-js-remove-cart-item>
+                            <img src="./assets/icons/cart_page/icon_delete_product-item.png" alt="delete_icon">
+                        </button>
+                `
+                    container.appendChild(cartItem)
+
+                    cartItem.addEventListener('click', (e) => {
+                        let target = e.target.closest('.cart_main-removeItem')
+                        if(target) {
+                            let parent = target.parentElement
+                            let id = parent.firstElementChild.id
+                            console.log(id);
+                            deleteFromCart(id)
+                            
+                        }
+                    })
+        })
+    }
+
+    clearButton.addEventListener('click', clearCart)
+    continueButton.addEventListener('click', shoppingContinue)
+    calculateSum(elements)
+}
+
+
 
 
 

@@ -16,31 +16,11 @@
         </div>
 
             <!-- <div class="full-grid">Sorry You don't have goods yet</div> -->
+        <div class="cart-body" data-js-cart-container>
 
-        <div class="cart_main-items">
-            <div class="cart_main-image">
-                <img src="./assets/images/cart-img/cart_porduct-item1.png" alt="product_item">
-            </div>
-            <div class="cart_main-name">
-                name
-            </div>
-            <div class="cart_main-price">
-                price
-            </div>
-            <div class="cart_main-quantity">
-                <button class="cart_decrease"> - </button>
-                <span class="cart_value">1</span>
-                <button class="cart_increase"> + </button>
-            </div>
-            <div class="cart_main-total">
-                $650
-            </div>
-            <button class="cart_main-removeItem">
-                <img src="./assets/icons/cart_page/icon_delete_product-item.png" alt="delete_icon">
-            </button>
         </div>
 
-        <div class="cart_main-items">
+        <!-- <div class="cart_main-items">
             <div class="cart_main-image">
                 <img src="./assets/images/cart-img/cart_porduct-item1.png" alt="product_item">
             </div>
@@ -61,25 +41,25 @@
             <button class="cart_main-removeItem">
                 <img src="./assets/icons/cart_page/icon_delete_product-item.png" alt="delete_icon">
             </button>
-        </div>
+        </div> -->
         <div class="cart_main-summary">
             <div class="cart_main-buttons">
-                <button class="button">CONTINUE SHOPPING</button>
-                <button class="button">CLEAR SHOPPING CART</button>
+                <button class="button" data-js-shopping-button>CONTINUE SHOPPING</button>
+                <button class="button" data-js-clear-cart-button>CLEAR SHOPPING CART</button>
             </div>
             <div class="cart_output">
                 <div class="cart_output-items">
                     <div class="cart_output-item">
                         <span>Sub Total</span>
-                        <span>$2140</span>
+                        <output data-js-subtotal></output>
                     </div>
                     <div class="cart_output-item">
-                        <span>Shipping</span>
-                        <span>$30</span>
+                        <span >Shipping</span>
+                        <output data-js-shipping></output>
                     </div>
                     <div class="cart_output-item">
                         <span>Total</span>
-                        <output>$2170</output>
+                        <output data-js-total></output>
                     </div>
                 </div>
                 <button class="button">CHECKOUT</button>
@@ -89,4 +69,4 @@
     </div>
 </section>
 
-<div class="div">12</div>
+<div class="counter-number">12</div>

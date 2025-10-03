@@ -1,4 +1,6 @@
-import { renderCard } from "./render.js"
+import { renderCard } from "./render.js";
+import { clickOnProductCard } from "./eventHandlers.js";
+// import { addToCardButton } from "./eventHandlers.js";
 
 export function pagination(arrayOfProducts, renderContainer) {
 
@@ -13,7 +15,7 @@ export function pagination(arrayOfProducts, renderContainer) {
     let numberOfBtns = Math.ceil(total / itemPerPage)
 
     displayProductPage(currentPage)
-    operatingNavigationButtons()
+    operatingNavigationButtons(numberOfBtns)
 
     function displayProductPage(page) {
     
@@ -24,6 +26,8 @@ export function pagination(arrayOfProducts, renderContainer) {
         renderContainer.innerHTML = ''
 
         sliceItems.forEach(item => renderCard(item, renderContainer))
+        // clickOnProductCard()
+        // addToCardButton()
         renderButtons(numberOfBtns, page)
         renderCountValue(start, end, total)
     }
@@ -56,7 +60,7 @@ export function pagination(arrayOfProducts, renderContainer) {
         countValueEnd.textContent = (end > total) ? total : end
     }
 
-    function operatingNavigationButtons() {
+    function operatingNavigationButtons(maxLength) {
 
     let prevButton = document.querySelector('[data-js-navigation-prev]')
     let nextButton = document.querySelector('[data-js-navigation-next]')
@@ -69,10 +73,12 @@ export function pagination(arrayOfProducts, renderContainer) {
         })
 
         nextButton.addEventListener('click', () => {
-            if(currentPage < total) {
+            console.log(maxLength, currentPage);
+            
+            if(currentPage < maxLength) {
                 currentPage++
                 displayProductPage(currentPage)
-            }
+            } else return
         })
 
     }

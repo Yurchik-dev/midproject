@@ -54,5 +54,21 @@
     border-radius: rem(6);
 }
 
+.slider-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+button[data-js-slider-prev=""] {
+    left: 0;
+    margin-left: rem(20);
+}
+
+button[data-js-slider-next=""] {
+    right: 0;
+    margin-right: rem(20);
+}
+
 
 

@@ -74,7 +74,7 @@ input {
     border: rem(2) solid #d9d9d9;
 }
 
-input, select {
+input, select, a {
     outline-color: var(--details-color-main);
 }
 
@@ -226,6 +226,10 @@ button {
         }
 }
 
+
+
+
+
 .card_block {
 
     &-header {
@@ -289,7 +293,7 @@ button {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    column-gap: rem(40);
+    gap: rem(40);
 }
 
 .grid-3-col {
@@ -300,6 +304,32 @@ button {
 
 .gap-35 {
     column-gap: rem(35);
+}
+
+.slider_wrapper{
+    position: relative;
+    // width: rem(800);
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: flex-start;
+    overflow: hidden;
+}
+
+.slider_cards {
+    // width: rem(296);
+    display: flex;
+    gap: rem(40);
+    transition: transform 0.35s ease;
+    will-change: transform;
+    
+}
+
+.item {
+    width: rem(296);
+    height: rem(600);
+    background-color: aqua;
+    flex-shrink: 0;
 }
 
 .not-shadow {

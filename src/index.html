@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Best shop | main</title>
     <link rel="stylesheet" href="../dist/style.css">
-    <link rel="preload" href="../src/assets/images/about-img/about_hero.png" as="image">
+    <!-- <link rel="preload" href="../src/assets/images/about-img/about_hero.png" as="image">
     <link rel="preload" href="../src/assets/images/contact-img/contact_hero.png" as="image">
-    <link rel="preload" href="../src/assets/images/cart-img/cart_hero.png" as="image">
+    <link rel="preload" href="../src/assets/images/cart-img/cart_hero.png" as="image"> -->
 
     
 
@@ -119,9 +119,38 @@
                         <h2 class="h2">Travel suitcases</h2>
                         <p>Duis vestibulum elit vel neque pharetra</p>
                     </div>
-                    <div class="card_block-container">
-                        <div class="item"></div>
+                    <div class="slider_wrapper">
+                        <div class="slider_cards" data-js-slider-container>
+                            <div class="item" data-js-slider-item>1</div>
+                            <div class="item" data-js-slider-item>2</div>
+                            <div class="item" data-js-slider-item>3</div>
+                            <div class="item" data-js-slider-item>4</div>
+                            <div class="item" data-js-slider-item>5</div>
+                            <div class="item" data-js-slider-item>6</div>
+                            <div class="item" data-js-slider-item>7</div>
+                            <div class="item" data-js-slider-item>8</div>
+                        </div>
+                        <div>
+                        <button class="button-clear slider-button" data-js-slider-prev>
+                            <img 
+                                src="../src/assets/icons/homepage/left-arrow.svg" 
+                                alt="left-arrow-icon"
+                                width="100"
+                                height="100"
+                                >
+                            </button>
+                        <button class="button-clear slider-button" data-js-slider-next>
+                            <img 
+                                src="../src/assets/icons/homepage/right-arrow.svg" 
+                                alt="right-arrow-icon"
+                                width="100"
+                                height="100"
+                                >
+                        </button>
                     </div>
+                    </div>
+
+
                 </article>
             </section>
             <section id="home-selected" class="home_selected">
@@ -155,7 +184,7 @@
                         <p>Duis vestibulum elit vel neque pharetra</p>
                     </div>
                     <div class="card_block-container" data-js-new-arrivals>
-                        <div class="item"></div>
+
                     </div>
                 </article>
             </section>
