@@ -258,7 +258,7 @@
     "salesStatus": false,
     "rating": 4.2,
     "popularity": 78,
-    "blocks": []
+    "blocks": ["You May Also Like"]
   }
 ]
 }

@@ -3,19 +3,71 @@
     <div class="catalog_inner container">
         <div class="catalog_main">
             <div class="catalog_main-filters">
-                <span class="catalog_pagination-info">Showing 
-                    <span data-pagination-start>1</span> -
-                    <span data-pagination-end>12</span> Of 
-                    <span data-pagination-total>15</span> 
-                    Results
-                </span>
-                <select name="default" id="default" class="catalog_main-select">
-                    <option value="default">Default sorting</option>
-                    <option value="higher-price">High price</option>
-                    <option value="lower-price">Low price</option>
-                    <option value="popularity">Popularity</option>
-                    <option value="rate-range">Rate</option>
-                </select>
+                <div class="catalog_main-wrapper">
+                    <span class="catalog_pagination-info">Showing 
+                        <span data-pagination-start>1</span> -
+                        <span data-pagination-end>12</span> Of 
+                        <span data-pagination-total>15</span> 
+                        Results
+                    </span>
+                    <div class="catalog_main-sorting">
+                        <button class="button button-clear button-filters" data-js-filter-button>filters</button>
+
+                        <select name="default" id="default" class="catalog_main-select" data-js-sorting-field>
+                            <option value="default">Default sorting</option>
+                            <option value="higher-price">High price</option>
+                            <option value="lower-price">Low price</option>
+                            <option value="popularity">Popularity</option>
+                            <option value="rate-range">Rate</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="catalog_main-filter-items" data-js-filterItems>
+                    <div class="dropdown" data-filter="category">
+                        <button class="button button-clear button-filters">Category</button>
+                        <ul>
+                            <li data-value="carry-ons">CARRY-ONS</li>
+                            <li data-value="suitcases">SUITCASES</li>
+                            <li data-value="luggage sets">LUGGAGE SETS</li>
+                            <li data-value="kids' luggage">KIDS' LUGGAGE</li>
+                        </ul>
+                    </div>
+                    <div class="dropdown" data-filter="size">
+                        <button class="button button-clear button-filters">Size</button>
+                        <ul>
+                            <li data-value="s">S</li>
+                            <li data-value="m">M</li>
+                            <li data-value="l">L</li>
+                            <li data-value="xl">XL</li>
+                            <li data-value="s-l">S-L</li>
+                            <li data-value="s, m, xl">S, M, XL</li>
+                        </ul>
+                    </div>
+                    <div class="dropdown" data-filter="color">
+                        <button class="button button-clear button-filters">Color</button>
+                        <ul>
+                            <li data-value="red">RED</li>
+                            <li data-value="blue">BLUE</li>
+                            <li data-value="green">GREEN</li>
+                            <li data-value="black">BLACK</li>
+                            <li data-value="grey">GREY</li>
+                            <li data-value="yellow">YELLOW</li>
+                            <li data-value="pink">PINK</li>
+                        </ul>
+                    </div>
+                    <div class="dropdown" data-filter="salesStatus">
+                        <button class="button button-clear button-filters">SalesStatus</button>
+                        <ul>
+                            <li data-value="true">SALES</li>
+                            <li data-value="false">NOT SALES</li>
+                        </ul>
+                    </div>
+                    <div class="filter_buttons-action">
+                        <button class="button button-filters white" data-js-filter-clear>Clear filter</button>
+                        <button class="button button-filters white" data-js-filter-apply>Apply filters</button>
+                    </div>
+                </div>
+                
             </div>
             <div class="catalog_container">
 

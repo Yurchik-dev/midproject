@@ -1,9 +1,11 @@
 import { pagination } from "./pagination.js";
 import { calculateSum, clearCart, shoppingContinue, deleteFromCart } from "./cart.js";
+import { toastMessage } from "./toast.js";
    
 export function renderCatalog(products) {
     let container = document.querySelector('.catalog_container')
     pagination(products, container)
+    
 }
 
 export function renderCard(element, container) {
@@ -46,10 +48,10 @@ export function renderSelected(products, container) {
 }
 
 export function renderCartItem() {
-    let container = document.querySelector('[data-js-cart-container]')
-    let clearButton = document.querySelector('[data-js-clear-cart-button]')
-    let continueButton = document.querySelector('[data-js-shopping-button]')
-    // let decrementButton = document.querySelector
+    const container = document.querySelector('[data-js-cart-container]')
+    const clearButton = document.querySelector('[data-js-clear-cart-button]')
+    const continueButton = document.querySelector('[data-js-shopping-button]')
+    const checkoutButton = document.querySelector('[data-js-checkout]')
 
     let elements = JSON.parse(localStorage.getItem('cart')) || []
 
@@ -94,9 +96,7 @@ export function renderCartItem() {
                         if(target) {
                             let parent = target.parentElement
                             let id = parent.firstElementChild.id
-                            console.log(id);
                             deleteFromCart(id)
-                            
                         }
                     })
         })
@@ -105,6 +105,8 @@ export function renderCartItem() {
     clearButton.addEventListener('click', clearCart)
     continueButton.addEventListener('click', shoppingContinue)
     calculateSum(elements)
+    checkoutButton.addEventListener('click', () => toastMessage('Thank you for your purchase.'))
+
 }
 
 

@@ -12,6 +12,7 @@ export let getData = async () => {
 
 export const allProductsItems = await getData()
 
+
 export let filterBlocksAttribute = {
     selectCategory: 'Selected Products',
     newProductsArrival: 'New Products Arrival',
@@ -19,7 +20,9 @@ export let filterBlocksAttribute = {
 }
 
 export let filteredData = (attribute) => {
-    return allProductsItems.filter(productItem => {        
+    return allProductsItems.filter(productItem => {  
+        console.log(productItem.blocks);
+              
         return productItem.blocks.includes(attribute)
     })
 }

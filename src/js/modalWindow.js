@@ -25,8 +25,8 @@ export function modalWindow() {
         inputPassword.type = isPassword ? 'text' : 'password';
 
         iconPassword.src = isPassword 
-        ? "../dist/assets/icons/header/icon-eye.svg"
-        : "../dist/assets/icons/header/close-eye-icon.svg"
+        ? "../src/assets/icons/header/icon-eye.svg"
+        : "../src/assets/icons/header/close-eye-icon.svg"
     }
         
     userButton.addEventListener('click', openModal)

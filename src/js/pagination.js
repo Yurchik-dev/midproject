@@ -25,6 +25,12 @@ export function pagination(arrayOfProducts, renderContainer) {
         
         renderContainer.innerHTML = ''
 
+        if(sliceItems.length <= 0) {
+            renderContainer.innerHTML = `
+            <p>Sorry, not found available goods. Our sales managers already are finding this position..</p>
+            `
+        }
+
         sliceItems.forEach(item => renderCard(item, renderContainer))
         // clickOnProductCard()
         // addToCardButton()

@@ -4,6 +4,7 @@ import { headerLinksNavigation, clickOnProductCard, addToCartButton } from "./ev
 import { modalWindow } from "./modalWindow.js";
 import { tabFunction } from "./tabs.js";
 import { carousel } from "./carousel.js";
+import { filterProducts } from "./filtering.js";
 
 export async function getPages() {
     
@@ -69,31 +70,11 @@ export async function getContent(url, container, pageName, id = null) {
             let component = await response.text()
             container.innerHTML = component
 
-            // switch (pageName) {
-            //     case 'index':
-            //         carousel()
-            //         let selectContainer = document.querySelector('[data-js-selected]')
-            //         let newProductsContainer = document.querySelector('[data-js-new-arrivals]')
-            //         renderSelected(filteredData(filterBlocksAttribute.selectCategory), selectContainer)
-            //         renderSelected(filteredData(filterBlocksAttribute.similarModels), newProductsContainer)
-            //         break;
-            //     case 'catalog':
-            //         renderCatalog(allProductsItems)
-            //         break;
-            //     case 'product-details-template':
-            //         renderProductDetails(getProductItem(id))
-            //         tabFunction()
-            //         let likelyProductsContainer = document.querySelector('[data-js-favorite]')
-            //         renderSelected(filteredData(filterBlocksAttribute.selectCategory), likelyProductsContainer)
-            //     case 'cart':
-            //         console.log('this is cart')
-            //         cart(5)
-            //     default:
-            //         break;
-            // }
             
             if(pageName === 'catalog') {
                 renderCatalog(allProductsItems)
+                filterProducts()
+                
             }
 
             if(pageName === 'index') {
@@ -125,3 +106,26 @@ export async function getContent(url, container, pageName, id = null) {
 
 
 
+
+            // switch (pageName) {
+            //     case 'index':
+            //         carousel()
+            //         let selectContainer = document.querySelector('[data-js-selected]')
+            //         let newProductsContainer = document.querySelector('[data-js-new-arrivals]')
+            //         renderSelected(filteredData(filterBlocksAttribute.selectCategory), selectContainer)
+            //         renderSelected(filteredData(filterBlocksAttribute.similarModels), newProductsContainer)
+            //         break;
+            //     case 'catalog':
+            //         renderCatalog(allProductsItems)
+            //         break;
+            //     case 'product-details-template':
+            //         renderProductDetails(getProductItem(id))
+            //         tabFunction()
+            //         let likelyProductsContainer = document.querySelector('[data-js-favorite]')
+            //         renderSelected(filteredData(filterBlocksAttribute.selectCategory), likelyProductsContainer)
+            //     case 'cart':
+            //         console.log('this is cart')
+            //         cart(5)
+            //     default:
+            //         break;
+            // }
