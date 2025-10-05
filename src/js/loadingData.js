@@ -20,9 +20,7 @@ export let filterBlocksAttribute = {
 }
 
 export let filteredData = (attribute) => {
-    return allProductsItems.filter(productItem => {  
-        console.log(productItem.blocks);
-              
+    return allProductsItems.filter(productItem => { 
         return productItem.blocks.includes(attribute)
     })
 }

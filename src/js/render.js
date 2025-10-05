@@ -1,5 +1,5 @@
 import { pagination } from "./pagination.js";
-import { calculateSum, clearCart, shoppingContinue, deleteFromCart } from "./cart.js";
+import { calculateSum, clearCart, shoppingContinue, deleteFromCart, updateCartCounter } from "./cart.js";
 import { toastMessage } from "./toast.js";
    
 export function renderCatalog(products) {
@@ -52,8 +52,10 @@ export function renderCartItem() {
     const clearButton = document.querySelector('[data-js-clear-cart-button]')
     const continueButton = document.querySelector('[data-js-shopping-button]')
     const checkoutButton = document.querySelector('[data-js-checkout]')
+    // const counterField = document.querySelector('#cart')
 
     let elements = JSON.parse(localStorage.getItem('cart')) || []
+    updateCartCounter()
 
     if(elements.length <= 0) {
         container.innerHTML = `
@@ -78,9 +80,9 @@ export function renderCartItem() {
                             $${element.price}
                         </div>
                         <div class="cart_main-quantity">
-                            <button class="cart_decrease" data-js-item-decrement> - </button>
+                            <button class="cart_decrease" data-action="decrease"> - </button>
                             <output class="cart_value">${element.quantity}</output>
-                            <button class="cart_increase" data-js-item-increment> + </button>
+                            <button class="cart_increase" data-action="increase"> + </button>
                         </div>
                         <div class="cart_main-total">
                             $${total}

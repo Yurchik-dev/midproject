@@ -18,6 +18,7 @@
         }
 
         &-icons {
+            position: relative;
             display: flex;
             column-gap: rem(15);
         }
@@ -61,5 +62,25 @@ svg:hover {
 svg:hover path {
     fill: var(--details-color-main);
     transition-duration: var(--transition-duration);
+}
+
+.counter-number {
+    @include visually-hidden;
+    @include flex-center;
+    position: absolute;
+    top: rem(-12);
+    right: rem(-12);
+    width: rem(15);
+    height: rem(15);
+    border-radius: 50%;
+    background-color: transparent;
+    border: rem(2) solid var(--details-color-main);
+    font-weight: 600;
+    font-size: rem(12);
+    color: var(--details-color-main);
+}
+
+.counter-number-visible {
+    @include visually-visible;
 }
 

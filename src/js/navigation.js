@@ -1,10 +1,11 @@
 import { allProductsItems, filteredData, filterBlocksAttribute, getProductItem} from "./loadingData.js";
 import { renderCatalog, renderProductDetails, renderSelected, renderCartItem } from "./render.js";
-import { headerLinksNavigation, clickOnProductCard, addToCartButton } from "./eventHandlers.js";
+import { headerLinksNavigation, clickOnProductCard, addToCartButton, transferToCatalog, changeQuantity } from "./eventHandlers.js";
 import { modalWindow } from "./modalWindow.js";
 import { tabFunction } from "./tabs.js";
 import { carousel } from "./carousel.js";
 import { filterProducts } from "./filtering.js";
+import { updateCartCounter } from "./cart.js"; 
 
 export async function getPages() {
     
@@ -27,6 +28,7 @@ export async function getPages() {
     })
     // завантаження компонентів
     await loadComponent('header', header)
+    updateCartCounter()
     modalWindow()
     loadComponent('footer', footer)
 }
@@ -79,6 +81,7 @@ export async function getContent(url, container, pageName, id = null) {
 
             if(pageName === 'index') {
                 carousel()
+                transferToCatalog()
                 let selectContainer = document.querySelector('[data-js-selected]')
                 let newProductsContainer = document.querySelector('[data-js-new-arrivals]')
                 renderSelected(filteredData(filterBlocksAttribute.selectCategory), selectContainer)
@@ -93,6 +96,7 @@ export async function getContent(url, container, pageName, id = null) {
             }
             if(pageName === 'cart') {
                 renderCartItem()
+                changeQuantity()
             }
 
             } catch(e) {

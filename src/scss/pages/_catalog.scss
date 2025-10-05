@@ -84,11 +84,6 @@
    cursor: pointer;
 }
 
-// .dropdown:hover ul li {
-//     @include visually-visible;
-//     
-// }
-
 .dropdown ul li:hover {
     color: var(--color-white);
     background-color: var(--details-color-main);
@@ -98,13 +93,6 @@
     color: var(--color-white);
     background-color: var(--details-color-main); 
 }
-
-// button[data-js-filter-button]:hover .catalog_main-filter-items {
-//         @include visually-visible;
-
-//         height: auto;
-//         border-bottom: 0.125rem solid var(--details-color-main);
-// }
 
 .filter_buttons-action {
     @include flex-row-gap(12);

@@ -1,8 +1,9 @@
 import { loadPage } from "./navigation.js";
 import { getProductItem } from "./loadingData.js";
-import { addTocart } from "./cart.js";
+import { addTocart, updateCountItem } from "./cart.js";
 
 let contentBlock = document.querySelector('#content-page');
+
 
 export function headerLinksNavigation() {
 
@@ -48,6 +49,8 @@ export function clickOnProductCard() {
 
 export function addToCartButton() {
     let buttons = document.querySelectorAll('[data-js-add-cart-button]')
+    const counterField = document.querySelector('[data-js-cart-counter]')
+    
 
     buttons.forEach(button => {
         button.addEventListener('click', (e) => {
@@ -65,5 +68,39 @@ export function addToCartButton() {
             addTocart(product)
         })
     })
+}
+
+export function transferToCatalog() {
+    
+    let allViewItemsButton = document.querySelector('[data-js-view-all-items]')
+
+    allViewItemsButton.addEventListener('click', () => {
+        
+        let href = location.href
+        let page = href.replace('?page=index', '?page=catalog')
+        
+        window.location.href = page
+    })
+
+}
+
+export function changeQuantity() {
+
+    const cartContainer = document.querySelector('[data-js-cart-container]');
+    if(!cartContainer) return
+    
+    cartContainer.addEventListener('click', (e) => {
+        const increaseBtn = e.target.closest('[data-action="increase"]')
+        const decreaseBtn = e.target.closest('[data-action="decrease"]')
+        const itemEl = e.target.closest('.cart_main-items')
+        if (!itemEl) return
+
+
+        const id = itemEl.firstElementChild.id
+        
+        if (increaseBtn) updateCountItem(id, 'increase')
+        if (decreaseBtn) updateCountItem(id, 'decrease')
+    });
+    
 }
 

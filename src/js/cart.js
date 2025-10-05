@@ -1,14 +1,11 @@
 import { renderCartItem } from "./render.js";
-// import { getProductItem } from "./loadingData.js";
-
 
 
 export function addTocart(product) {
-
+    
     let cart = getCart()
-    
     let isExist = cart.find(item => item.id === product.id)
-    
+
         if(isExist) {
             isExist.quantity += 1
         } else {
@@ -16,12 +13,12 @@ export function addTocart(product) {
         }
         
         localStorage.setItem('cart', JSON.stringify(cart))
+        updateCartCounter()
 }
 
 function getCart() {
     return JSON.parse(localStorage.getItem('cart')) || []
 }
-
 
 
 export function clearCart() {
@@ -33,6 +30,7 @@ export function clearCart() {
         <img src="./assets/icons/cart_page/empty-cart.png" alt="empty-cart-item">
         `
         calculateSum(getCart())
+        updateCartCounter()
 }
 
 export function shoppingContinue() {
@@ -41,13 +39,26 @@ export function shoppingContinue() {
         window.location.href = page
 }
 
+export function updateCountItem(id, action) {
+    let cart = getCart()
+    const item = cart.find(i => i.id === id)
+    if (!item) return
+        console.log(item);
+        
+        if (action === 'increase') item.quantity++
+        if (action === 'decrease' && item.quantity > 1) item.quantity--
+
+        localStorage.setItem('cart', JSON.stringify(cart))
+        updateCartCounter()
+        renderCartItem()
+}
+
 export function deleteFromCart(id) {
     let cart = getCart()
     cart = cart.filter((item) => item.id !== id)
     localStorage.setItem('cart', JSON.stringify(cart))
     renderCartItem()
 }
-
 
 export function calculateSum(elements) {
 
@@ -65,4 +76,22 @@ export function calculateSum(elements) {
     total.textContent = `$${sum + shipping}`
 
 }
+
+export function updateCartCounter() {
+
+    const counterField = document.querySelector('[data-js-cart-counter]')
+    if (!counterField) return;
+    let actualCart = getCart()
+    let counter = actualCart.reduce((acc, cur) => acc + cur.quantity, 0) || 0
+    
+    if(counter === 0) {
+        counterField.classList.remove('counter-number-visible')
+    } else {
+        counterField.textContent = counter
+        counterField.classList.add('counter-number-visible')
+    }
+
+}
+
+
 

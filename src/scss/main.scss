@@ -308,7 +308,6 @@ button {
 
 .slider_wrapper{
     position: relative;
-    // width: rem(800);
     display: flex;
     flex-direction: column;
     justify-content: start;
@@ -317,7 +316,6 @@ button {
 }
 
 .slider_cards {
-    // width: rem(296);
     display: flex;
     gap: rem(40);
     transition: transform 0.35s ease;
@@ -325,11 +323,33 @@ button {
     
 }
 
+@for $i from 1 through 8 {
+  .item:nth-child(#{$i}) {
+    @include backgroundImage("../src/assets/images/homepage-img/homepage_item#{$i}.png");
+  }
+}
+
 .item {
+    // @include backgroundImage('../src/assets/images/homepage-img/homepage_item1.png');
+    @include contentAboveBackground;
+
+    display: flex;
+    align-items: end;
+    padding-left: rem(40);
+    padding-bottom: rem(40);
+    color: var(--color-white);
     width: rem(296);
     height: rem(600);
-    background-color: aqua;
     flex-shrink: 0;
+
+    & p {
+        color: var(--color-white);
+    }
+
+    &_product-card {
+        @include flex-row-gap(20);
+    }
+
 }
 
 .not-shadow {
