@@ -232,6 +232,21 @@ button[data-js-slider-next=""] {
   pointer-events: auto;
 }
 
+.popup {
+  position: relative;
+  top: 1.25rem;
+  background: var(--details-color-main);
+  color: white;
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.5rem;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.popup.popup-is-active {
+  opacity: 1;
+}
+
 .contact_form {
   display: flex;
   flex-direction: column;
@@ -993,18 +1008,54 @@ small {
   flex-direction: column;
   row-gap: 1.4375rem;
 }
+.catalog_aside-search {
+  display: flex;
+  flex-direction: column;
+  row-gap: 0.5rem;
+}
 
-.catalog_search {
+.search_group {
+  position: relative;
+  width: 100%;
+  display: inline-flex;
+}
+.search_group input {
   padding-inline: 0.875rem 2.6875rem;
   height: 2.375rem;
-  background: url(../src/assets/icons/catalog/zoom-icon.svg) no-repeat right 0.875rem center;
   cursor: pointer;
   border: 0.125rem solid #d9d9d9;
 }
-.catalog_search::placeholder {
+.search_group input::placeholder {
   font-family: var(--main-font);
   font-size: 1rem;
   color: var(--color-grey);
+}
+.search_group button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  right: 0.625rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.search_group-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.search_group span {
+  color: var(--details-color-main);
 }
 
 .catalog_best {
@@ -1618,6 +1669,7 @@ button {
   width: 18.5rem;
   height: 37.5rem;
   flex-shrink: 0;
+  transition: all 0.3s ease-in-out;
 }
 .item p {
   color: var(--color-white);
@@ -1626,6 +1678,10 @@ button {
   display: flex;
   flex-direction: column;
   row-gap: 1.25rem;
+}
+.item:hover {
+  transform: scale(1.1);
+  box-shadow: var(--box-shadow-box-07);
 }
 
 .not-shadow {

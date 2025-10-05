@@ -113,19 +113,57 @@
         @include flex-row-gap(23);
     }
 
+    &-search {
+        @include flex-row-gap(8);
+    }
+
 }
 
-.catalog_search {
+.search_group {
+        position: relative;
+        width: 100%;
+        display: inline-flex;
+
+        & input {
+        
         padding-inline: rem(14) rem(43);
         height: rem(38);
-        background: url(../src/assets/icons/catalog/zoom-icon.svg) no-repeat right rem(14) center;
         cursor: pointer;
         border: rem(2) solid #d9d9d9;
 
-        &::placeholder {
-            font-family: var(--main-font);
-            font-size: rem(16);
-            color: var(--color-grey);
+            &::placeholder {
+                font-family: var(--main-font);
+                font-size: rem(16);
+                color: var(--color-grey);
+            }
+        }
+
+        & button {
+            @include flex-center;
+
+            position: absolute;
+            right: rem(10);
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        &-icon {
+            @include flex-center;
+
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        
+        & span {
+            color: var(--details-color-main);
         }
 }
 

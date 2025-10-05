@@ -1,11 +1,12 @@
 import { allProductsItems, filteredData, filterBlocksAttribute, getProductItem} from "./loadingData.js";
 import { renderCatalog, renderProductDetails, renderSelected, renderCartItem } from "./render.js";
-import { headerLinksNavigation, clickOnProductCard, addToCartButton, transferToCatalog, changeQuantity } from "./eventHandlers.js";
+import { headerLinksNavigation, clickOnProductCard, addToCartButton, transferToCatalog, changeQuantity, changeActiveLinks } from "./eventHandlers.js";
 import { modalWindow } from "./modalWindow.js";
 import { tabFunction } from "./tabs.js";
 import { carousel } from "./carousel.js";
 import { filterProducts } from "./filtering.js";
 import { updateCartCounter } from "./cart.js"; 
+import { searchingProduct } from "./searching.js";
 
 export async function getPages() {
     
@@ -45,9 +46,11 @@ export async function loadPage(pageName, container, id = null) {
         
         let url = pageName === 'index' ? `./${pageName}.html` : `./pages/${pageName}.html`
         await getContent(url, container, pageName, id)
+        
         changeHistoryState(pageName, id)
         clickOnProductCard()
         addToCartButton()
+        
     }
 
     function changeHistoryState(urlPath, id = null) {
@@ -72,16 +75,19 @@ export async function getContent(url, container, pageName, id = null) {
             let component = await response.text()
             container.innerHTML = component
 
-            
             if(pageName === 'catalog') {
                 renderCatalog(allProductsItems)
-                filterProducts()
-                
+                // filterProducts()
+                // searchingProduct()
+            }
+
+            if(pageName === 'about') {
+                transferToCatalog(pageName)
             }
 
             if(pageName === 'index') {
                 carousel()
-                transferToCatalog()
+                transferToCatalog(pageName)
                 let selectContainer = document.querySelector('[data-js-selected]')
                 let newProductsContainer = document.querySelector('[data-js-new-arrivals]')
                 renderSelected(filteredData(filterBlocksAttribute.selectCategory), selectContainer)

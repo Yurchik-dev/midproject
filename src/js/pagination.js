@@ -1,8 +1,13 @@
 import { renderCard } from "./render.js";
 import { clickOnProductCard } from "./eventHandlers.js";
-// import { addToCardButton } from "./eventHandlers.js";
+import { filterProducts } from "./filtering.js";
+import { searchingProduct } from "./searching.js";
+
 
 export function pagination(arrayOfProducts, renderContainer) {
+
+                 filterProducts()
+                searchingProduct()
 
     let countValueStart = document.querySelector('[data-pagination-start]')
     let countValueEnd = document.querySelector('[data-pagination-end]')
@@ -34,6 +39,7 @@ export function pagination(arrayOfProducts, renderContainer) {
         sliceItems.forEach(item => renderCard(item, renderContainer))
         // clickOnProductCard()
         // addToCardButton()
+
         renderButtons(numberOfBtns, page)
         renderCountValue(start, end, total)
     }

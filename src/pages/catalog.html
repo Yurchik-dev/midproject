@@ -81,7 +81,26 @@
             </div>
         </div>
         <aside class="catalog_aside">
-            <input type="search" id="catalog-search" class="catalog_search" placeholder="Search Models">
+            <div class="catalog_aside-search">
+                <div class="search_group">
+                    <input type="search" class="catalog_search" placeholder="Search Models" data-js-search-input>
+                        <button 
+                            type="button" 
+                            class="search_group-icon" 
+                            id="searchButton"
+                            data-js-search-button
+                            >
+                            <img 
+                                src="./assets/icons/catalog/zoom-icon.svg" 
+                                alt="search-icon" 
+                                width="20"
+                                height="20" 
+                                />
+                        </button>
+                </div>
+                <div class="popup" data-js-search-popup></div>
+            </div>
+
             <article class="catalog_aside-article">
                 <h4 class="h4">Top Best Sets</h4>
                 <div class="catalog_best">

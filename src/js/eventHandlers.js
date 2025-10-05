@@ -16,28 +16,42 @@ export function headerLinksNavigation() {
             e.preventDefault()
 
             let page = new URL(navLink.href).searchParams.get('page')
-
+            console.log(page);
+            
             let navLinks = [...document.querySelectorAll('a[data-js-navlink]')]
             navLinks.forEach(item => item.classList.remove("link-is-active"))
-            navLink.classList.add("link-is-active")
 
+            navLink.classList.add("link-is-active")
+            
             loadPage(page, contentBlock)
         }
     })
 }
 
+export function changeActiveLinks() {
+    let params = new URLSearchParams(location.search)
+    let page = params.get('page')
+    let str = `?page=${page}`
+    console.log('change link started');
+    
+    let navLinks = [...document.querySelectorAll('a[data-js-navlink]')]
+    navLinks.forEach(item => {
+        item.classList.remove("link-is-active")
+        
+        if(item.href.includes(str)) {
+            console.log(item);
+            item.classList.add("link-is-active")
+        }
+        
+    })
+
+    
+}
+
 export function clickOnProductCard() {
     let productCards = [...document.querySelectorAll('.product_card-link')]
     let page = 'product-details-template'
-    //     document.addEventListener('click', (e) => {
-    //     let productCard = e.target.closest('.product_card-link')
-    //     if (!productCard) return // кликнули не по карточке
 
-    //     e.preventDefault()
-    //     let id = productCard.id
-    //     let page = 'product-details-template'
-    //     loadPage(page, contentBlock, id)
-    // })
     productCards.forEach(productCard => {
         productCard.addEventListener('click', (e) => {
             e.preventDefault()
@@ -70,16 +84,18 @@ export function addToCartButton() {
     })
 }
 
-export function transferToCatalog() {
+export function transferToCatalog(pageName) {
     
-    let allViewItemsButton = document.querySelector('[data-js-view-all-items]')
+    let allViewItemsButton = document.querySelectorAll('[data-js-view-all-items]') 
 
-    allViewItemsButton.addEventListener('click', () => {
-        
-        let href = location.href
-        let page = href.replace('?page=index', '?page=catalog')
-        
-        window.location.href = page
+    allViewItemsButton.forEach(button => {
+
+        button.addEventListener('click', () => {
+            let href = location.href
+            let page = href.replace(`?page=${pageName}`, '?page=catalog')
+            
+            window.location.href = page
+        })
     })
 
 }
