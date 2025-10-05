@@ -151,9 +151,6 @@
                 aria-selected="false"
                 >SHIPPING POLICY
     </button>
-            <!-- <button class="product_tabs-tab tab-is-active" role="tab">DETAILS</button>
-            <button class="product_tabs-tab" role="tab">REVIEWS</button>
-            <button class="product_tabs-tab" role="tab">SHIPPING POLICY</button> -->
         </div>
         <div class="product_tabs-content" data-js-content-block> 
             <p 
@@ -173,24 +170,24 @@
                     ullamcorper turpis pharetra, facilisis quam.
             </p>
             <div 
-                class="product_tabs-reviews" 
+                class="product_tabs-reviews hidden-tab-content" 
                 role="tabpanel" 
                 id="tabpanel-2"
                 hidden
                 data-js-tabs-content
                 >
                 <div class="product_tabs-history">
-                    <p>1 review for Global Explorer Max Comfort Suitcase Pro</p>
-                    <div>
+                    <p class="product_tabs-history-title">1 review for Global Explorer Max Comfort Suitcase Pro</p>
+                    <div class="product_tabs-feedback">
                         <img src="./assets/images/productCard-img/avatar-review.png" alt="user-avatar">
-                        <div>
-                            <div>
-                                <div>
-                                    <p>Ella Harper</p>
+                        <div class="product_tabs-history-main">
+                            <div class="product_tabs-history-head">
+                                <div class="product_tabs-history-title">
+                                    <p class="product_tabs-history-person">Ella Harper</p>
                                     <p>/ June 11, 2025</p>
                                 </div>
                                 <div>
-                                    rate
+                                    <img src="./assets/icons/product-template/stars.png" alt="stars-icon">
                                 </div>
                             </div>
                             <p>Proin iaculis nibh vitae lectus mollis bibendum. Quisque 
@@ -200,48 +197,54 @@
                         </div>
                     </div>
                 </div>
-                <div class="product-tabs-addreview">
-                    <div>
-                        <p>Add Review</p>
-                        <p>Your email address won’t be shared with anybody. Required fields have the symbol *
+                <div class="product_tabs-addreview">
+                    <div class="product_tabs-addreview-head">
+                        <p class="product_tabs-addreview-title">Add Review</p>
+                        <p class="product_tabs-addreview-notice">Your email address won’t be shared with anybody. Required fields have the symbol <span>*</span>
                         </p>
                     </div>
-                    <div>
-                        <p>RATE PRODUCT</p>
+                    <div class="product_tabs-addreview-rate">
+                        <p class="product_tabs-addreview-rate-title">RATE PRODUCT</p>
                         <div>
-                            rate
+                            <img src="./assets/icons/product-template/stars_silver.png" alt="stars-icon">
                         </div>
                     </div>
-                    <form action="">
-                        <div>
+                    <form class="product_tabs-form">
+                        <div class="product_tabs-group">
                             <textarea name="review" id="review"></textarea>
-                            <div>
-                                <input type="text">
-                                <input type="email">
+                            <div class="product_tabs-inputs">
+                                <input type="text" placeholder="Your Name *">
+                                <input type="email" placeholder="Your Email *">
                             </div>
                         </div>
-                        <input id="review-checkbox" type="checkbox">
-                        <label for="review-checkbox">Save my name, email, and website in this browser for when I leave another comment.</label>
-                        <button type="submit" class="button">SUBMIT</button>
+                        <div class="product_tabs-checkbox">
+                            <input id="review-checkbox" type="checkbox">
+                            <label for="review-checkbox">Save my name, email, and website in this browser for when I leave another comment.</label>
+                        </div>
+                        <button type="button" class="button">SUBMIT</button>
                     </form>
                 </div>
             </div>
             <div
-                class="product_tabs-shipping" 
+                class="product_tabs-shipping hidden-tab-content" 
                 role="tabpanel" 
                 id="tabpanel-3"
                 hidden
                 data-js-tabs-content
                 >
                 <h2>Privacy Policy</h2>
+                <br>
                 <p>Last updated: September 26, 2025 <br>
                 This Privacy Policy describes Our policies and procedures on the collection, use and disclosure of Your information when You use the Service and tells You about Your privacy rights and how the law protects You. <br>
                 We use Your Personal data to provide and improve the Service. By using the Service, You agree to the collection and use of information in accordance with this Privacy Policy. This Privacy Policy has been created with the help of the Privacy Policy Generator.
                 </p>
+                <br>
                 <h3>Interpretation and Definitions</h3>
                 <h4>Interpretation</h4>
                 <p>The words of which the initial letter is capitalized have meanings defined under the following conditions. The following definitions shall have the same meaning regardless of whether they appear in singular or in plural.</p>
+                <br>
                 <h4>Definitions</h4>
+                
                 <ul>
                     For the purposes of this Privacy Policy:
                     <li>Account means a unique account created for You to access our Service or parts of our Service.</li>

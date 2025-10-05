@@ -1,13 +1,11 @@
 import { renderCard } from "./render.js";
-import { clickOnProductCard } from "./eventHandlers.js";
-import { filterProducts } from "./filtering.js";
-import { searchingProduct } from "./searching.js";
+// import { clickOnProductCard } from "./eventHandlers.js";
+// import { filterProducts } from "./filtering.js";
+// import { searchingProduct } from "./searching.js";
 
 
 export function pagination(arrayOfProducts, renderContainer) {
 
-                 filterProducts()
-                searchingProduct()
 
     let countValueStart = document.querySelector('[data-pagination-start]')
     let countValueEnd = document.querySelector('[data-pagination-end]')
@@ -59,7 +57,7 @@ export function pagination(arrayOfProducts, renderContainer) {
             button.addEventListener('click', (e) => {
                 let currentValue = Number(e.target.dataset.current)
                 currentPage = currentValue
-                displayProductPage(currentPage)
+                displayProductPage(currentPage) 
             })
 
             btnContainer.appendChild(button)

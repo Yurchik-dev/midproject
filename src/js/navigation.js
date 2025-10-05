@@ -45,6 +45,8 @@ export async function getPages() {
 export async function loadPage(pageName, container, id = null) {
         
         let url = pageName === 'index' ? `./${pageName}.html` : `./pages/${pageName}.html`
+        console.log(url);
+        
         await getContent(url, container, pageName, id)
         
         changeHistoryState(pageName, id)
@@ -77,8 +79,8 @@ export async function getContent(url, container, pageName, id = null) {
 
             if(pageName === 'catalog') {
                 renderCatalog(allProductsItems)
-                // filterProducts()
-                // searchingProduct()
+                filterProducts()
+                searchingProduct()
             }
 
             if(pageName === 'about') {

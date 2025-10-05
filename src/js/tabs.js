@@ -20,12 +20,17 @@ export function tabFunction() {
             tabContentBlocks.forEach(content => {
 
                 if(content.id === id) {
-                    content.removeAttribute('hidden')
+                    content.classList.remove('active-tab-content')
+                    content.classList.add('active-tab-content')
                 } else {
-                    content.setAttribute('hidden', '')
+                    content.classList.remove('active-tab-content')
+                    content.classList.add('hidden-tab-content')
                 }    
-            })
         })
+        
+
     })
+})
+
 }
 
