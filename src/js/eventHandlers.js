@@ -18,34 +18,20 @@ export function headerLinksNavigation() {
             let page = new URL(navLink.href).searchParams.get('page')
             console.log(page);
             
-            let navLinks = [...document.querySelectorAll('a[data-js-navlink]')]
-            navLinks.forEach(item => item.classList.remove("link-is-active"))
-
-            navLink.classList.add("link-is-active")
+            // let navLinks = [...document.querySelectorAll('a[data-js-navlink]')]
+            // navLinks.forEach(item => item.classList.remove("link-is-active"))
+            changeActiveLinks(navLink)
+            // navLink.classList.add("link-is-active")
             
             loadPage(page, contentBlock)
         }
     })
 }
 
-export function changeActiveLinks() {
-    let params = new URLSearchParams(location.search)
-    let page = params.get('page')
-    let str = `?page=${page}`
-    console.log('change link started');
-    
-    let navLinks = [...document.querySelectorAll('a[data-js-navlink]')]
-    navLinks.forEach(item => {
-        item.classList.remove("link-is-active")
-        
-        if(item.href.includes(str)) {
-            console.log(item);
-            item.classList.add("link-is-active")
-        }
-        
-    })
-
-    
+export function changeActiveLinks(link) {
+        let navLinks = [...document.querySelectorAll('a[data-js-navlink]')]
+        navLinks.forEach(item => item.classList.remove("link-is-active"))
+        link.classList.add("link-is-active")
 }
 
 export function clickOnProductCard() {

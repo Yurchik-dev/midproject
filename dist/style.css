@@ -445,6 +445,12 @@ button[data-js-slider-next=""] {
   display: flex;
   column-gap: 1.5625rem;
 }
+.header_body-socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: fit-content;
+}
 .header_body-icons {
   position: relative;
   display: flex;
@@ -1429,6 +1435,7 @@ input {
 
 input, select, a {
   outline-color: var(--details-color-main);
+  outline-offset: 0.25rem;
 }
 
 button {

@@ -15,6 +15,13 @@
         &-socials {
             display: flex;
             column-gap: rem(25);
+
+            & a {
+                display: inline-flex;
+                align-items: center; 
+                justify-content: center;  
+                height: fit-content;  
+            }
         }
 
         &-icons {

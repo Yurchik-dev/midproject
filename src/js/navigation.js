@@ -29,6 +29,10 @@ export async function getPages() {
     })
     // завантаження компонентів
     await loadComponent('header', header)
+    
+    let params = getParamsFromUrl()
+    let activeLink = document.querySelector(`#${params.page}`)
+    changeActiveLinks(activeLink)
     updateCartCounter()
     modalWindow()
     loadComponent('footer', footer)
@@ -45,7 +49,6 @@ export async function getPages() {
 export async function loadPage(pageName, container, id = null) {
         
         let url = pageName === 'index' ? `./${pageName}.html` : `./pages/${pageName}.html`
-        console.log(url);
         
         await getContent(url, container, pageName, id)
         

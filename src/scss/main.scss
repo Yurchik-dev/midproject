@@ -76,6 +76,7 @@ input {
 
 input, select, a {
     outline-color: var(--details-color-main);
+    outline-offset: rem(4);
 }
 
 button {
