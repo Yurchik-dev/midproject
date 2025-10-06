@@ -1,8 +1,8 @@
 
-export let getData = async () => {
+export const getData = async () => {
         try {
-            let response = await fetch('./assets/data.json');
-            let json = await response.json()
+            const response = await fetch('./assets/data.json');
+            const json = await response.json()
             return json.data
 
         } catch (error) {
@@ -13,19 +13,19 @@ export let getData = async () => {
 export const allProductsItems = await getData()
 
 
-export let filterBlocksAttribute = {
+export const filterBlocksAttribute = {
     selectCategory: 'Selected Products',
     newProductsArrival: 'New Products Arrival',
     similarModels: 'You May Also Like'
 }
 
-export let filteredData = (attribute) => {
+export const filteredData = (attribute) => {
     return allProductsItems.filter(productItem => { 
         return productItem.blocks.includes(attribute)
     })
 }
 
-export let getProductItem = (id) => {
+export const getProductItem = (id) => {
     return allProductsItems.find(item => item.id === id)
 }
 

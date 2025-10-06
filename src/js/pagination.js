@@ -1,7 +1,4 @@
 import { renderCard } from "./render.js";
-// import { clickOnProductCard } from "./eventHandlers.js";
-// import { filterProducts } from "./filtering.js";
-// import { searchingProduct } from "./searching.js";
 
 
 export function pagination(arrayOfProducts, renderContainer) {
@@ -35,8 +32,6 @@ export function pagination(arrayOfProducts, renderContainer) {
         }
 
         sliceItems.forEach(item => renderCard(item, renderContainer))
-        // clickOnProductCard()
-        // addToCardButton()
 
         renderButtons(numberOfBtns, page)
         renderCountValue(start, end, total)
@@ -67,7 +62,7 @@ export function pagination(arrayOfProducts, renderContainer) {
     function renderCountValue(start, end, total) {
         countValueStart.textContent = start + 1
         countValueTotal.textContent = total
-        countValueEnd.textContent = (end > total) ? total : end
+        countValueEnd.textContent = Math.min(end, total)
     }
 
     function operatingNavigationButtons(maxLength) {

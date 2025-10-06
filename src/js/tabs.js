@@ -9,25 +9,23 @@ export function tabFunction() {
         button.addEventListener('click', () => {
         let id = button.getAttribute('aria-controls')
 
-            tabButtons.forEach(button => {
+            for(const button of tabButtons) {
                 button.classList.remove('tab-is-active')
                 button.setAttribute('aria-selected', 'false')
-            })
+            }
 
             button.classList.add('tab-is-active')
             button.setAttribute('aria-selected', 'true')
 
-            tabContentBlocks.forEach(content => {
-
+            for(const content of tabContentBlocks) {
                 if(content.id === id) {
                     content.classList.remove('active-tab-content')
                     content.classList.add('active-tab-content')
                 } else {
                     content.classList.remove('active-tab-content')
                     content.classList.add('hidden-tab-content')
-                }    
-            })
-        
+                }  
+            }
         })
     })
 

@@ -44,8 +44,11 @@ export function updateCountItem(id, action) {
     const item = cart.find(i => i.id === id)
     if (!item) return
         
-        if (action === 'increase') item.quantity++
-        if (action === 'decrease' && item.quantity > 1) item.quantity--
+        if (action === 'increase') {
+            item.quantity++
+        } else if (action === 'decrease' && item.quantity > 1) {
+            item.quantity--
+        }
 
         localStorage.setItem('cart', JSON.stringify(cart))
         updateCartCounter()

@@ -24,7 +24,9 @@ export function headerLinksNavigation() {
 
 export function changeActiveLinks(link) {
         let navLinks = [...document.querySelectorAll('a[data-js-navlink]')]
-        navLinks.forEach(item => item.classList.remove("link-is-active"))
+        for(const item of navLinks) {
+            item.classList.remove("link-is-active")
+        }
         link.classList.add("link-is-active")
 }
 
@@ -32,19 +34,19 @@ export function clickOnProductCard() {
     let productCards = [...document.querySelectorAll('.product-card-link')]
     let page = 'product-details-template'
 
-    productCards.forEach(productCard => {
+    for(const productCard of productCards) {
         productCard.addEventListener('click', (e) => {
             e.preventDefault()
             let id = productCard.id
             loadPage(page, contentBlock, id)
         })
-    })
+    }
 }
 
 export function addToCartButton() {
     let buttons = document.querySelectorAll('[data-js-add-cart-button]')
     
-    buttons.forEach(button => {
+    for(const button of buttons) {
         button.addEventListener('click', (e) => {
             let link = e.target.closest('.product-card-describe').previousElementSibling
             let item = getProductItem(link.id)
@@ -59,23 +61,20 @@ export function addToCartButton() {
             }
             addTocart(product)
         })
-    })
+    }
 }
 
 export function transferToCatalog(pageName) {
     
     let allViewItemsButton = document.querySelectorAll('[data-js-view-all-items]') 
 
-    allViewItemsButton.forEach(button => {
-
+    for(const button of allViewItemsButton) {
         button.addEventListener('click', () => {
             let href = location.href
             let page = href.replace(`?page=${pageName}`, '?page=catalog')
-            
-            window.location.href = page
+            globalThis.location.href = page
         })
-    })
-
+    }
 }
 
 export function changeQuantity() {

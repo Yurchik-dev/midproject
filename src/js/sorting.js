@@ -23,7 +23,6 @@ export function sortingPrice(products) {
             sorted.sort((a, b) => b.rating - a.rating);
             break;
             case 'default':
-            sorted;
             break;
         }
 

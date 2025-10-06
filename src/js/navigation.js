@@ -20,7 +20,7 @@ export async function getPages() {
 
     // contentBlock.classList.add('is-loaded')
     // зміна сторінок при навігації назад/вперед
-    window.addEventListener('popstate', (e) => {
+    globalThis.addEventListener('popstate', (e) => {
         let page = e.state?.page || 'index'
         loadPage(page, contentBlock)
     })
@@ -57,7 +57,7 @@ export async function loadPage(pageName, container, id = null) {
 
     function changeHistoryState(urlPath, id = null) {
         let path = `?page=${urlPath}`
-        id ? path = `${path}` + `&id=${id}` : path
+        if (id) path += `&id=${id}`
         history.pushState({page: urlPath}, '', path)
     }
 
@@ -114,30 +114,3 @@ export async function getContent(url, container, pageName, id = null) {
                 return e.message;
             }
     }
-
-
-
-
-
-            // switch (pageName) {
-            //     case 'index':
-            //         carousel()
-            //         let selectContainer = document.querySelector('[data-js-selected]')
-            //         let newProductsContainer = document.querySelector('[data-js-new-arrivals]')
-            //         renderSelected(filteredData(filterBlocksAttribute.selectCategory), selectContainer)
-            //         renderSelected(filteredData(filterBlocksAttribute.similarModels), newProductsContainer)
-            //         break;
-            //     case 'catalog':
-            //         renderCatalog(allProductsItems)
-            //         break;
-            //     case 'product-details-template':
-            //         renderProductDetails(getProductItem(id))
-            //         tabFunction()
-            //         let likelyProductsContainer = document.querySelector('[data-js-favorite]')
-            //         renderSelected(filteredData(filterBlocksAttribute.selectCategory), likelyProductsContainer)
-            //     case 'cart':
-            //         console.log('this is cart')
-            //         cart(5)
-            //     default:
-            //         break;
-            // }

@@ -63,7 +63,7 @@ export function renderCartItem() {
         `
     } else {
         container.innerHTML = ''
-            elements.forEach(element => {
+            for(const element of elements) {
                 let cartItem = document.createElement('div')
                     cartItem.classList.add('cart-main-items')
 
@@ -89,18 +89,18 @@ export function renderCartItem() {
                         <button class="cart-main-removeItem" data-js-remove-cart-item>
                             <img src="./assets/icons/cart_page/icon_delete_product-item.png" alt="delete_icon">
                         </button>
-                `
-                    container.appendChild(cartItem)
+                        `
+                            container.appendChild(cartItem)
 
-                    cartItem.addEventListener('click', (e) => {
+                        cartItem.addEventListener('click', (e) => {
                         let target = e.target.closest('.cart-main-removeItem')
-                        if(target) {
-                            let parent = target.parentElement
-                            let id = parent.firstElementChild.id
-                            deleteFromCart(id)
+                            if(target) {
+                                let parent = target.parentElement
+                                let id = parent.firstElementChild.id
+                                deleteFromCart(id)
                         }
                     })
-        })
+            }
     }
 
     clearButton.addEventListener('click', clearCart)
