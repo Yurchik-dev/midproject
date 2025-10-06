@@ -2,17 +2,17 @@
 @use '../abstracts/mixins' as *;
 @use '../abstracts/variables';
 
-
-
-.product_card {
-    position: relative;
+.product-card {
     @include flex-row-gap(25);
+
+    position: relative;
     justify-content: space-between;
     max-width: rem(296);
     padding-bottom: rem(50);
 
     &-describe {
         @include flex-row-gap(15);
+
         align-items: center;
         text-align: center;
     }
@@ -24,11 +24,12 @@
     }
 
     &-price {
-        @include fontParams(rem(19), 700, var(--color-grey));
+        @include font-params(rem(19), 700, var(--color-grey));
     }
 
     &-sale {
         @include flex-center;
+
         position: absolute;
         padding: rem(6) rem(10);
         width: rem(54);
@@ -40,10 +41,4 @@
         font-weight: 700;
         font-size: rem(12);
     }
-
-    // ::after {
-
-    //     content: 'SALE';
-
-    // }
 }

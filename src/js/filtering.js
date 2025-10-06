@@ -17,13 +17,13 @@ export function filterProducts() {
 
     sortingPrice(products)
 
-    filterButton.addEventListener('mouseover', (e) => {
-        filterField.classList.add('catalog_main-filter-visible')
+    filterButton.addEventListener('mouseover', () => {
+        filterField.classList.add('catalog-main-filter-visible')
         filterButton.classList.add('button-filters-active')
     })
 
-    filterField.addEventListener('mouseleave', (e) => {
-        filterField.classList.remove('catalog_main-filter-visible')
+    filterField.addEventListener('mouseleave', () => {
+        filterField.classList.remove('catalog-main-filter-visible')
         filterButton.classList.remove('button-filters-active')
     })
 
@@ -44,7 +44,7 @@ export function filterProducts() {
                 applyFilter()
             }
             if(clearBtn) {
-                filterField.classList.remove('catalog_main-filter-visible')
+                filterField.classList.remove('catalog-main-filter-visible')
                 filterField.querySelectorAll('li').forEach(item => item.classList.remove('active-filter-li'))
                 renderCatalog(products)
             }

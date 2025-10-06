@@ -2,14 +2,14 @@
 @use '../abstracts/mixins' as *;
 @use '../abstracts/variables';
 
-.catalog_inner {
+.catalog-inner {
     padding-top: rem(38);
     display: grid;
     grid-template-columns: 1fr rem(340);
     gap: rem(50);
 }
 
-.catalog_main {
+.catalog-main {
     @include flex-row-gap(35);
 
     &-filters {
@@ -30,12 +30,9 @@
 
     &-select {
         appearance: none;
-        -webkit-appearance: none;
-        -moz-appearance: none; 
-
         height: rem(38);
         padding-inline: rem(14) rem(43);
-        background: url(../src/assets/icons/catalog/select_arrow.svg) no-repeat right rem(14) center;
+        background: url("../src/assets/icons/catalog/select_arrow.svg") no-repeat right rem(14) center;
         cursor: pointer;
         border: rem(2) solid #d9d9d9;
         color: inherit;
@@ -61,8 +58,8 @@
         transition: all .3s ease;
         padding-bottom: 1rem;
 
-        & div button {
-            margin-bottom: 1rem;
+        & ul {
+            margin-top: 1rem;
         }
     }
 
@@ -70,7 +67,6 @@
         @include visually-visible;
 
         height: auto;
-        
         border-bottom: 0.125rem solid var(--details-color-main);
     }
 
@@ -94,19 +90,20 @@
     background-color: var(--details-color-main); 
 }
 
-.filter_buttons-action {
+.filter-buttons-action {
     @include flex-row-gap(12);
+
     justify-content: center;
 }
 
-.catalog_container {
+.catalog-container {
     display: flex;
     justify-content: center;
     column-gap: rem(11);
     flex-wrap: wrap;
 }
 
-.catalog_aside {
+.catalog-aside {
     @include flex-row-gap(34);
 
     &-article {
@@ -119,13 +116,12 @@
 
 }
 
-.search_group {
+.search-group {
         position: relative;
         width: 100%;
         display: inline-flex;
 
         & input {
-        
         padding-inline: rem(14) rem(43);
         height: rem(38);
         cursor: pointer;
@@ -167,8 +163,9 @@
         }
 }
 
-.catalog_best {
+.catalog-best {
     @include flex-row-gap(25);
+
     font-size: rem(15);
 
     &-item {
@@ -191,8 +188,9 @@
     }
 }
 
-.catalog_pagination {
+.catalog-pagination {
     @include flex-center;
+
     justify-content: space-between;
     column-gap: 1rem;
 

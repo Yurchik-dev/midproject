@@ -6,7 +6,7 @@
 .header {
     padding-block: rem(48) rem(24);
 
-    &_body {
+    &-body {
         display: flex;
         justify-content: space-between;
         padding-bottom: rem(48);
@@ -31,8 +31,7 @@
         }
     }
 
-    &_menu {
-
+    &-menu {
         padding-top: rem(29);
 
         &-items {
@@ -74,6 +73,7 @@ svg:hover path {
 .counter-number {
     @include visually-hidden;
     @include flex-center;
+    
     position: absolute;
     top: rem(-12);
     right: rem(-12);

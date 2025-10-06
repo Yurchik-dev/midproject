@@ -6,15 +6,15 @@
 // pages here
 
 // about.html styles
-.about_hero {
+.about-hero {
     &-inner {
         @include flex-row-gap(20);
-        @include backgroundImage('../src/assets/images/about-img/about_hero.png');
-        @include contentAboveBackground;
+        @include background-image('../src/assets/images/about-img/about_hero.png');
+        @include content-background;
     }
 }
 
-.about_advantages {
+.about-advantages {
     &-inner {
         display: flex;
         justify-content: space-between;
@@ -22,10 +22,12 @@
     
     &-item {
         @include flex-row-gap(22);
+
         align-items: center;
         text-align: center;
         max-width: rem(260);
     }
+
     &-title {
         font-size: rem(20);
         font-weight: 700;
@@ -38,7 +40,7 @@
     
 }
 
-.about_arrivals {
+.about-arrivals {
     &-inner {
         display: grid;
         grid-template-columns: 1fr auto;
@@ -47,11 +49,12 @@
 
     &-info {
         @include flex-row-gap(30);
+
         align-items: start;
     }
 }
 
-.team_item {
+.team-item {
     padding-bottom: rem(50);
     gap: rem(27);
 
@@ -61,7 +64,7 @@
     }
 }
 
-.team_title {
+.team-title {
     position: relative;
     display: inline-block;
     margin: 0 auto;
@@ -71,15 +74,15 @@
 
 // contact.html styles
 
-.contact_hero {
+.contact-hero {
     &-inner {
         @include flex-row-gap(20);
-        @include backgroundImage('../src/assets/images/contact-img/contact_hero.png');
-        @include contentAboveBackground;
+        @include background-image('../src/assets/images/contact-img/contact_hero.png');
+        @include content-background;
     }
 }
 
-.contact_inform {
+.contact-inform {
     &-inner {
         display: flex;
         justify-content: space-between;
@@ -87,10 +90,12 @@
     
     &-item {
         @include flex-row-gap(22);
+
         align-items: center;
         text-align: center;
         max-width: rem(260);
     }
+
     &-title {
         font-size: rem(20);
         font-weight: 700;
@@ -102,7 +107,7 @@
     }
 }
 
-.contact_feedback {
+.contact-feedback {
     &-inner {
         display: grid;
         grid-template-columns: auto 1fr;
@@ -119,6 +124,7 @@
 
     &-header {
         @include flex-row-gap(34);
+        
         & > p {
             color: var(--text-color-main);
         }

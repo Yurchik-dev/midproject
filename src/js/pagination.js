@@ -43,12 +43,12 @@ export function pagination(arrayOfProducts, renderContainer) {
     }
 
     function renderButtons(buttonsCount, currentPageValue) {
-        let btnContainer = document.querySelector('.catalog_pagination-buttons')
+        let btnContainer = document.querySelector('.catalog-pagination-buttons')
         btnContainer.innerHTML = ''
 
         for (let i = 1; i <= buttonsCount; i++) {
             let button = document.createElement('button')
-            button.classList.add('pagination_button')
+            button.classList.add('pagination-button')
             button.dataset.current = i
             button.textContent = i
 
@@ -83,8 +83,6 @@ export function pagination(arrayOfProducts, renderContainer) {
         })
 
         nextButton.addEventListener('click', () => {
-            console.log(maxLength, currentPage);
-            
             if(currentPage < maxLength) {
                 currentPage++
                 displayProductPage(currentPage)

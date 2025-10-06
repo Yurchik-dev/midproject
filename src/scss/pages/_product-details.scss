@@ -2,8 +2,7 @@
 @use '../abstracts/mixins' as *;
 @use '../abstracts/variables';
 
-.product_details {
-
+.product-details {
     padding-top: rem(38);
 
     &-main {
@@ -13,9 +12,8 @@
     }
 
     &-images {
-
         @include flex-row-gap(10);
-        
+
         & img {
             max-width: none;
         }
@@ -53,11 +51,13 @@
 
     &-descr {
         @include flex-row-gap(40);
-        padding-block: rem(40) rem(40);
+
+        padding-block: rem(40);
     }
 
     &-selects {
         @include flex-row-gap(30);
+
         padding-bottom: rem(40);
     }
 
@@ -75,7 +75,6 @@
 
     &-cart {
         @include flex-row-gap(60);
-
     }
 
     &-counter {
@@ -105,17 +104,14 @@
 
 }
 
-.select_wrapper {
+.select-wrapper {
     @include flex-row-gap(14);
 
     & select {
         appearance: none;
-        -webkit-appearance: none;
-        -moz-appearance: none; 
-
         height: rem(38);
         padding-inline: rem(14) rem(43);
-        background: url(../src/assets/icons/catalog/select_arrow.svg) no-repeat right rem(14) center;
+        background: url("../src/assets/icons/catalog/select_arrow.svg") no-repeat right rem(14) center;
         cursor: pointer;
         border: rem(2) solid #d9d9d9;
         color: inherit;
@@ -124,12 +120,11 @@
     }
 }
 
-.select_header {
+.select-header {
     font-weight: 700;
 }
 
-.product_tabs {
-
+.product-tabs {
     &-header {
         display: flex;
         align-items: center;
@@ -173,16 +168,12 @@
 
         max-width: rem(600);
 
-        &-title {
-            @include fontParams(rem(17), 700, var(--text-color-main));
-        }
-
         &-person {
-            @include fontParams(rem(17), 700, var(--color-grey));
+            @include font-params(rem(17), 700, var(--color-grey));
         }
 
         &-date {
-            @include fontParams(rem(13), 400, #727174);
+            @include font-params(rem(13), 400, #727174);
         }
 
         &-main {
@@ -196,6 +187,8 @@
         }
 
         &-title {
+            @include font-params(rem(17), 700, var(--text-color-main));
+
             display: flex;
             gap: rem(18);
         }
@@ -206,15 +199,14 @@
 
         &-head {
             @include flex-row-gap(17);
-
         }
 
         &-title {
-            @include fontParams(rem(17), 700, var(--text-color-main));
+            @include font-params(rem(17), 700, var(--text-color-main));
         }
 
         &-notice {
-            @include fontParams(rem(13), 400, var(--text-color-main));
+            @include font-params(rem(13), 400, var(--text-color-main));
 
             & span {
                 color: var(--details-color-main);
@@ -226,7 +218,7 @@
             column-gap: rem(16);
 
             &-title {
-                @include fontParams(rem(13), 700, var(--text-color-main));
+                @include font-params(rem(13), 700, var(--text-color-main));
             }
         }
 
@@ -237,6 +229,7 @@
 
     &-group {
         @include flex-row-gap(30);
+
         width: 100%;
         
         & textarea {
@@ -259,7 +252,7 @@
             height: rem(38);
 
             &::placeholder {
-                @include fontParams(rem(13), 400, #727174);               
+                @include font-params(rem(13), 400, #727174);               
             }
         }
     }
@@ -289,7 +282,7 @@
         column-gap: 1rem;
 
         & label {
-            @include fontParams(rem(13), 400, #727174);
+            @include font-params(rem(13), 400, #727174);
         }
     }
 
@@ -302,6 +295,7 @@
 .hidden-tab-content {
   display: none;
 }
+
 .active-tab-content {
   display: flex;
 }

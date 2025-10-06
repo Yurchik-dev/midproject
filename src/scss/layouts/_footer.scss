@@ -7,7 +7,8 @@ small {
     text-align: center;
     font-family: var(--font3);
     font-size: 14px;
-    color: rgba(0, 0, 0, 0.35);
+    color: black;
+    opacity: 0.35;
 }
 
 .footer {
@@ -98,8 +99,7 @@ small {
         &-block {
             display: flex;
             flex-wrap: wrap;
-            column-gap: rem(22);
-            row-gap: rem(30);
+            gap: rem(30) rem(22);
 
             & p {
                 font-size: rem(15);

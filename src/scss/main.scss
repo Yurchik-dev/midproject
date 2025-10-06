@@ -39,10 +39,6 @@ main {
     flex: 1;
 }
 
-button {
-    cursor: pointer;
-}
-
 a,
 button,
 label,
@@ -80,6 +76,7 @@ input, select, a {
 }
 
 button {
+    cursor: pointer;
     outline-color: var(--color-light-grey);
 }
 
@@ -136,8 +133,7 @@ button {
 }
 
 // HOMEPAGE STYLING
-.home_hero {
-
+.home-hero {
         padding-bottom: rem(120);
 
         &-wrapper {
@@ -201,17 +197,17 @@ button {
             width: 100%;
             max-width: rem(646);
             aspect-ratio: 646 / 566;
-            background-image: url(../src/assets/images/homepage-img/homepage_discount.png);
+            background-image: url("../src/assets/images/homepage-img/homepage_discount.png");
             background-repeat: no-repeat;
             background-position: center center;
             background-size: cover;
-
 
             &::after {
                 content: '';
                 position: absolute;
                 inset: 0;
-                background: rgba(0, 0, 0, 0.4);
+                background-color: black;
+                opacity: 0.4;
             }
 
             & > * {
@@ -221,20 +217,17 @@ button {
 
             &-inner {
                 @include flex-row-gap(30);
+
                 align-items: start;
                 padding: rem(189) rem(180) 0 rem(70);
             }
         }
 }
 
-
-
-
-
-.card_block {
-
+.card-block {
     &-header {
         @include flex-row-gap(10);
+
         text-align: center;
         padding-bottom: rem(60);
     }
@@ -248,9 +241,8 @@ button {
     }
 }
 
-.banner_inner {
-
-    @include backgroundImage('../src/assets/images/homepage-img/homepage_offer.png');
+.banner-inner {
+    @include background-image('../src/assets/images/homepage-img/homepage_offer.png');
 
     position: relative;
     width: 100%;
@@ -281,6 +273,7 @@ button {
 
     &-info {
         @include flex-row-gap(30);
+
         max-width: rem(422);
         align-items: start;
     }
@@ -290,9 +283,8 @@ button {
 
 // for customer section
 
-.card_block-container {
+.card-block-container {
     display: flex;
-    flex-wrap: wrap;
     justify-content: center;
     gap: rem(40);
 }
@@ -307,7 +299,7 @@ button {
     column-gap: rem(35);
 }
 
-.slider_wrapper{
+.slider-wrapper{
     position: relative;
     display: flex;
     flex-direction: column;
@@ -316,7 +308,7 @@ button {
     overflow: hidden;
 }
 
-.slider_cards {
+.slider-cards {
     display: flex;
     gap: rem(40);
     transition: transform 0.35s ease;
@@ -326,13 +318,12 @@ button {
 
 @for $i from 1 through 8 {
   .item:nth-child(#{$i}) {
-    @include backgroundImage("../src/assets/images/homepage-img/homepage_item#{$i}.png");
+    @include background-image("../src/assets/images/homepage-img/homepage_item#{$i}.png");
   }
 }
 
 .item {
-    // @include backgroundImage('../src/assets/images/homepage-img/homepage_item1.png');
-    @include contentAboveBackground;
+    @include content-background;
 
     display: flex;
     align-items: end;
@@ -348,7 +339,7 @@ button {
         color: var(--color-white);
     }
 
-    &_product-card {
+    &-product-card {
         @include flex-row-gap(20);
     }
 
@@ -363,8 +354,8 @@ button {
     box-shadow: none;
 }
 
-.customer_item {
-    padding: rem(44) rem(40) rem(47) rem(40);
+.customer-item {
+    padding: rem(44) rem(40) rem(47);
     gap: rem(24);
 
     &-descr {

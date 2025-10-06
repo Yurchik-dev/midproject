@@ -14,10 +14,10 @@
 </head>
 <body>
     <div class="modal" id="login-modal" data-js-modal>
-        <div class="modal_overlay" data-js-modal-overlay></div>
+        <div class="modal-overlay" data-js-modal-overlay></div>
 
-        <div class="modal_content">
-            <button class="modal_close button-clear" aria-label="close" data-js-modal-close>
+        <div class="modal-content">
+            <button class="modal-close button-clear" aria-label="close" data-js-modal-close>
                 <img 
                     src="./assets/icons/header/close-icon.svg" 
                     alt="close-icon"
@@ -26,20 +26,20 @@
                     >
             </button>
             
-            <form class="modal_form">
+            <form class="modal-form">
 
-            <div class="form_group">
-                <label for="modal-email">Email <span>*</span></label>
-                <input type="email" id="modal-email" name="modal-email" required />
+            <div class="form-group">
+                <label for="modal-email">Email <span class="form-group-span">*</span></label>
+                <input type="email" id="modal-email" class="form-group-fields" name="modal-email" required />
             </div>
 
-            <div class="form_group">
-                <label for="modal-password">Password <span>*</span></label>
-                    <div class="form_group-input">
-                        <input type="password" id="modal-password" name="modal-password" required />
+            <div class="form-group">
+                <label for="modal-password">Password <span class="form-group-span">*</span></label>
+                    <div class="form-group-input">
+                        <input type="password" class="form-group-input-password" id="modal-password" name="modal-password" required />
                             <button 
                                 type="button" 
-                                class="form_group-icon" 
+                                class="form-group-icon" 
                                 id="togglePassword"
                                 data-js-button-password
                                 >
@@ -53,12 +53,12 @@
                     </div>
             </div>
 
-            <div class="form_options">
-                <label class="form_checkbox">
+            <div class="form-options">
+                <label class="form-checkbox">
                 <input type="checkbox" name="remember" />
                     Remember me
                 </label>
-                <a href="#" class="form_link">Forgot Your Password?</a>
+                <a href="#" class="form-link">Forgot Your Password?</a>
             </div>
 
             <button type="submit" class="button">LOG IN</button>
@@ -70,11 +70,11 @@
     </header>
     <main>
         <div id="content-page">
-            <section id="home-hero" class="home_hero">
-                <div class="home_hero-wrapper">
-                    <div class="home_hero-main">
-                        <div class="home_hero-inner container">
-                        <div class="home_hero-info">
+            <section id="home-hero" class="home-hero">
+                <div class="home-hero-wrapper">
+                    <div class="home-hero-main">
+                        <div class="home-hero-inner container">
+                        <div class="home-hero-info">
                             <h1 class="h1">Smart Styles for Every Destination</h1>
                             <p>Phasellus risus turpis, pretium sit amet magna non, molestie ultricies enim. Nullam pulvinar felis at metus.</p>
                             <button class="button" data-js-view-all-items>View All Items</button>
@@ -89,22 +89,22 @@
                         </div>
                         </div>
                     </div>
-                    <div class="home_hero-secondary container">
-                        <div class="home_hero-intro">
-                            <div class="home_hero-intro-header">
+                    <div class="home-hero-secondary container">
+                        <div class="home-hero-intro">
+                            <div class="home-hero-intro-header">
                                 <img src="./assets/images/homepage-img/homepage_CMO.png" alt="CMO-avatar">
                                 <div>
-                                    <p class="home_hero-intro-head">Lillian Bennett</p>
+                                    <p class="home-hero-intro-head">Lillian Bennett</p>
                                     <p>Chief Marketing Officer</p>
                                 </div>
                             </div>
                             <h2 class="h2">Aliquam Faucibus <br>Odionecom.</h2>
-                            <p class="home_hero-intro-descr">Duis vestibulum elit vel neque pharetra vulputate. Quisque scelerisque nisi urna. Duis rutrum non risus in imperdiet. Proin molestie accumsan nulla sit. <br><br>
+                            <p class="home-hero-intro-descr">Duis vestibulum elit vel neque pharetra vulputate. Quisque scelerisque nisi urna. Duis rutrum non risus in imperdiet. Proin molestie accumsan nulla sit. <br><br>
                             Namaki duis vestibulum elit vel neque pharetra vulputate. Quisque scelerisque nisi urna.
                             </p>
                         </div>
-                            <div class="home_hero-discount">
-                                <div class="home_hero-discount-inner">
+                            <div class="home-hero-discount">
+                                <div class="home-hero-discount-inner">
                                     <h2 class="h2 white">25 % Discount</h2>
                                     <p class="white">Curabitur vulputate arcu odio, ac facilisis diam accumsan ut. Ut imperdiet et leo in vulputate. </p>
                                     <button class="button">Get Discount</button>
@@ -114,59 +114,59 @@
                 </div>
             </section>
             <section id="home-carousel" class="home_carousel">
-                <article class="card_block container">
-                    <div class="card_block-header">
+                <article class="card-block container">
+                    <div class="card-block-header">
                         <h2 class="h2">Travel suitcases</h2>
                         <p>Duis vestibulum elit vel neque pharetra</p>
                     </div>
-                    <div class="slider_wrapper">
-                        <div class="slider_cards" data-js-slider-container>
+                    <div class="slider-wrapper">
+                        <div class="slider-cards" data-js-slider-container>
                             <div class="item" data-js-slider-item>
-                                <div class="item_product-card">
-                                    <h3 class="item_product-title">Duis vestibulum elit vel neque.</h3>
-                                    <p class="item_product-description">Duis vestibulum vel neque pharetra vulputate. Quisque scelerisque nisi.</p>
+                                <div class="item-product-card">
+                                    <h3 class="item-product-title">Duis vestibulum elit vel neque.</h3>
+                                    <p class="item-product-description">Duis vestibulum vel neque pharetra vulputate. Quisque scelerisque nisi.</p>
                                 </div>
                             </div>
                             <div class="item" data-js-slider-item>
-                                <div class="item_product-card">
-                                    <h3 class="item_product-title">Duis vestibulum elit vel neque.</h3>
-                                    <p class="item_product-description">Duis vestibulum vel neque pharetra vulputate. Quisque scelerisque nisi.</p>
+                                <div class="item-product-card">
+                                    <h3 class="item-product-title">Duis vestibulum elit vel neque.</h3>
+                                    <p class="item-product-description">Duis vestibulum vel neque pharetra vulputate. Quisque scelerisque nisi.</p>
                                 </div>
                             </div>
                             <div class="item" data-js-slider-item>
-                                <div class="item_product-card">
-                                    <h3 class="item_product-title">Duis vestibulum elit vel neque.</h3>
-                                    <p class="item_product-description">Duis vestibulum vel neque pharetra vulputate. Quisque scelerisque nisi.</p>
+                                <div class="item-product-card">
+                                    <h3 class="item-product-title">Duis vestibulum elit vel neque.</h3>
+                                    <p class="item-product-description">Duis vestibulum vel neque pharetra vulputate. Quisque scelerisque nisi.</p>
                                 </div>
                             </div>
                             <div class="item" data-js-slider-item>
-                                <div class="item_product-card">
-                                    <h3 class="item_product-title">Duis vestibulum elit vel neque.</h3>
-                                    <p class="item_product-description">Duis vestibulum vel neque pharetra vulputate. Quisque scelerisque nisi.</p>
+                                <div class="item-product-card">
+                                    <h3 class="item-product-title">Duis vestibulum elit vel neque.</h3>
+                                    <p class="item-product-description">Duis vestibulum vel neque pharetra vulputate. Quisque scelerisque nisi.</p>
                                 </div>
                             </div>
                             <div class="item" data-js-slider-item>
-                                <div class="item_product-card">
-                                    <h3 class="item_product-title">Duis vestibulum elit vel neque.</h3>
-                                    <p class="item_product-description">Duis vestibulum vel neque pharetra vulputate. Quisque scelerisque nisi.</p>
+                                <div class="item-product-card">
+                                    <h3 class="item-product-title">Duis vestibulum elit vel neque.</h3>
+                                    <p class="item-product-description">Duis vestibulum vel neque pharetra vulputate. Quisque scelerisque nisi.</p>
                                 </div>
                             </div>
                             <div class="item" data-js-slider-item>
-                                <div class="item_product-card">
-                                    <h3 class="item_product-title">Duis vestibulum elit vel neque.</h3>
-                                    <p class="item_product-description">Duis vestibulum vel neque pharetra vulputate. Quisque scelerisque nisi.</p>
+                                <div class="item-product-card">
+                                    <h3 class="item-product-title">Duis vestibulum elit vel neque.</h3>
+                                    <p class="item-product-description">Duis vestibulum vel neque pharetra vulputate. Quisque scelerisque nisi.</p>
                                 </div>
                             </div>
                             <div class="item" data-js-slider-item>
-                                <div class="item_product-card">
-                                    <h3 class="item_product-title">Duis vestibulum elit vel neque.</h3>
-                                    <p class="item_product-description">Duis vestibulum vel neque pharetra vulputate. Quisque scelerisque nisi.</p>
+                                <div class="item-product-card">
+                                    <h3 class="item-product-title">Duis vestibulum elit vel neque.</h3>
+                                    <p class="item-product-description">Duis vestibulum vel neque pharetra vulputate. Quisque scelerisque nisi.</p>
                                 </div>
                             </div>
                             <div class="item" data-js-slider-item>
-                                <div class="item_product-card">
-                                    <h3 class="item_product-title">Duis vestibulum elit vel neque.</h3>
-                                    <p class="item_product-description">Duis vestibulum vel neque pharetra vulputate. Quisque scelerisque nisi.</p>
+                                <div class="item-product-card">
+                                    <h3 class="item-product-title">Duis vestibulum elit vel neque.</h3>
+                                    <p class="item-product-description">Duis vestibulum vel neque pharetra vulputate. Quisque scelerisque nisi.</p>
                                 </div>
                             </div>
                         </div>
@@ -194,67 +194,67 @@
                 </article>
             </section>
             <section id="home-selected" class="home_selected">
-                <article class="card_block container">
-                    <div class="card_block-header">
+                <article class="card-block container">
+                    <div class="card-block-header">
                         <h2 class="h2">Selected Products</h2>
                         <p>Duis vestibulum elit vel neque pharetra</p>
                     </div>
-                    <div class="card_block-container" data-js-selected>
+                    <div class="card-block-container" data-js-selected>
 
                     </div>
                 </article>
             </section>
             <section id="home-banner" class="banner">
-                <div class="banner_inner container">
-                    <div class="banner_inner-discount">
-                        <span class="banner_inner-size">50%</span>
-                        <p class="banner_inner-subtitle white">Curabitur vulputate arcu odio, ac facilisis diam.</p>
+                <div class="banner-inner container">
+                    <div class="banner-inner-discount">
+                        <span class="banner-inner-size">50%</span>
+                        <p class="banner-inner-subtitle white">Curabitur vulputate arcu odio, ac facilisis diam.</p>
                     </div>
-                    <div class="banner_inner-info">
+                    <div class="banner-inner-info">
                         <h2 class="h2 white">Offer Of The Month</h2>
                         <p class="white">Curabitur vulputate arcu odio, ac facilisis diam  accumsan ut. Ut imperdiet et leo in vulputate. </p>
                         <button class="button">Get Offer Today</button>
                     </div>
                 </div>
             </section>
-            <section id="home-new-products" class="home_new-products">
-                <article class="card_block container">
-                    <div class="card_block-header">
+            <section id="home-new-products" class="home-new-products">
+                <article class="card-block container">
+                    <div class="card-block-header">
                         <h2 class="h2">New Products Arrival</h2>
                         <p>Duis vestibulum elit vel neque pharetra</p>
                     </div>
-                    <div class="card_block-container" data-js-new-arrivals>
+                    <div class="card-block-container" data-js-new-arrivals>
 
                     </div>
                 </article>
             </section>
             <section id="home-customers" class="customers">
-                <article class="card_block container">
-                    <div class="card_block-header">
+                <article class="card-block container">
+                    <div class="card-block-header">
                         <h2 class="h2">Our Grateful Customers</h2>
                         <p>Duis vestibulum elit vel neque pharetra</p>
                     </div>
-                    <div class="card_block-container grid-3-col">
-                        <div class="card_block-item customer_item">
+                    <div class="card-block-container grid-3-col">
+                        <div class="card-block-item customer-item">
                             <img 
                             src="./assets/images/homepage-img/homepage_customer2.png" alt="customer_avatar"
                             >
-                            <p class="customer_item-descr">Curabitur vulputate arcu odio, ac facilisis diam accumsan ut. Ut mperdiet  et leo in vulputate.</p>
-                            <p class="customer_item-author">Ethan Wade, New York</p>
+                            <p class="customer-item-descr">Curabitur vulputate arcu odio, ac facilisis diam accumsan ut. Ut mperdiet  et leo in vulputate.</p>
+                            <p class="customer-item-author">Ethan Wade, New York</p>
                         </div>
-                        <div class="card_block-item customer_item">
+                        <div class="card-block-item customer-item">
                             <img 
                             src="./assets/images/homepage-img/homepage_customer1.png" alt="customer_avatar"
                             >
-                            <p class="customer_item-descr">Curabitur vulputate arcu odio, ac facilisis diam accumsan ut. Ut mperdiet  et leo in vulputate.</p>
-                            <p class="customer_item-author">Jane Reyes, California</p>
+                            <p class="customer-item-descr">Curabitur vulputate arcu odio, ac facilisis diam accumsan ut. Ut mperdiet  et leo in vulputate.</p>
+                            <p class="customer-item-author">Jane Reyes, California</p>
                         </div>
-                        <div class="card_block-item customer_item">
+                        <div class="card-block-item customer-item">
                             <img 
                             src="./assets/images/homepage-img/homepage_customer.png" alt="customer_avatar"
                             >
-                            <p class="customer_item-descr">Curabitur vulputate arcu odio, ac facilisis diam accumsan ut. Ut mperdiet  et leo in vulputate.</p>
-                            <p class="customer_item-author">Erica Banks, Miami</p>
+                            <p class="customer-item-descr">Curabitur vulputate arcu odio, ac facilisis diam accumsan ut. Ut mperdiet  et leo in vulputate.</p>
+                            <p class="customer-item-author">Erica Banks, Miami</p>
                         </div>
                     </div>
                 </article>

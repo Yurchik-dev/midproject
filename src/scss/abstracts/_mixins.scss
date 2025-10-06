@@ -22,7 +22,7 @@
     align-items: center;
 }
 
-@mixin fontParams($size, $weight, $color) {
+@mixin font-params($size, $weight, $color) {
   font-size: $size;
   font-weight: $weight;
   color: $color;
@@ -34,8 +34,7 @@
     text-align: center;
 }
 
-@mixin backgroundImage($url) {
-
+@mixin background-image($url) {
     background-image: url($url);
     background-repeat: no-repeat;
     background-position: center center;
@@ -45,7 +44,8 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.4);
+    background-color: black;
+    opacity: 0.4;
     }
 
     & > * {
@@ -54,7 +54,7 @@
     }
 }
 
-@mixin contentAboveBackground {
+@mixin content-background {
         position: relative;
         justify-content: center;
         align-items: center;

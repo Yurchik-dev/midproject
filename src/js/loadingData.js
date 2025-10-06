@@ -6,7 +6,7 @@ export let getData = async () => {
             return json.data
 
         } catch (error) {
-           console.log(error.message);
+           return error.message;
         }
     }
 

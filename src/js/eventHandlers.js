@@ -14,14 +14,8 @@ export function headerLinksNavigation() {
         
         if(navLink) {
             e.preventDefault()
-
             let page = new URL(navLink.href).searchParams.get('page')
-            console.log(page);
-            
-            // let navLinks = [...document.querySelectorAll('a[data-js-navlink]')]
-            // navLinks.forEach(item => item.classList.remove("link-is-active"))
             changeActiveLinks(navLink)
-            // navLink.classList.add("link-is-active")
             
             loadPage(page, contentBlock)
         }
@@ -35,7 +29,7 @@ export function changeActiveLinks(link) {
 }
 
 export function clickOnProductCard() {
-    let productCards = [...document.querySelectorAll('.product_card-link')]
+    let productCards = [...document.querySelectorAll('.product-card-link')]
     let page = 'product-details-template'
 
     productCards.forEach(productCard => {
@@ -49,12 +43,10 @@ export function clickOnProductCard() {
 
 export function addToCartButton() {
     let buttons = document.querySelectorAll('[data-js-add-cart-button]')
-    const counterField = document.querySelector('[data-js-cart-counter]')
     
-
     buttons.forEach(button => {
         button.addEventListener('click', (e) => {
-            let link = e.target.closest('.product_card-describe').previousElementSibling
+            let link = e.target.closest('.product-card-describe').previousElementSibling
             let item = getProductItem(link.id)
             
             let product = {
@@ -94,7 +86,7 @@ export function changeQuantity() {
     cartContainer.addEventListener('click', (e) => {
         const increaseBtn = e.target.closest('[data-action="increase"]')
         const decreaseBtn = e.target.closest('[data-action="decrease"]')
-        const itemEl = e.target.closest('.cart_main-items')
+        const itemEl = e.target.closest('.cart-main-items')
         if (!itemEl) return
 
 

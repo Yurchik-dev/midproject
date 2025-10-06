@@ -43,7 +43,6 @@ export function updateCountItem(id, action) {
     let cart = getCart()
     const item = cart.find(i => i.id === id)
     if (!item) return
-        console.log(item);
         
         if (action === 'increase') item.quantity++
         if (action === 'decrease' && item.quantity > 1) item.quantity--

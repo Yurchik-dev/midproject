@@ -6,13 +6,13 @@ export function tabFunction() {
 
     tabButtons.forEach(button => {
 
-        button.addEventListener('click', (e) => {
+        button.addEventListener('click', () => {
         let id = button.getAttribute('aria-controls')
 
-        tabButtons.forEach(button => {
-            button.classList.remove('tab-is-active')
-            button.setAttribute('aria-selected', 'false')
-        })
+            tabButtons.forEach(button => {
+                button.classList.remove('tab-is-active')
+                button.setAttribute('aria-selected', 'false')
+            })
 
             button.classList.add('tab-is-active')
             button.setAttribute('aria-selected', 'true')
@@ -26,11 +26,10 @@ export function tabFunction() {
                     content.classList.remove('active-tab-content')
                     content.classList.add('hidden-tab-content')
                 }    
-        })
+            })
         
-
+        })
     })
-})
 
 }
 

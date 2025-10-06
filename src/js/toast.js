@@ -20,3 +20,4 @@ export function toastMessage(message) {
   }, 3000)
 
 }
+

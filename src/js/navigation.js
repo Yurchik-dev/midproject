@@ -21,9 +21,6 @@ export async function getPages() {
     // contentBlock.classList.add('is-loaded')
     // зміна сторінок при навігації назад/вперед
     window.addEventListener('popstate', (e) => {
-        console.log(e.state.page);
-        console.log(e.state);
-        
         let page = e.state?.page || 'index'
         loadPage(page, contentBlock)
     })
@@ -114,7 +111,7 @@ export async function getContent(url, container, pageName, id = null) {
                 container.innerHTML = `
                 <h2>Oooopss... Sorry, something went wrong</h2>
                 `
-                console.log(e);
+                return e.message;
             }
     }
 

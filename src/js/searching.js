@@ -16,8 +16,6 @@ export function searchingProduct() {
 
     function handleSearch() {
     const query = searchInput.value.trim().toLowerCase()
-    console.log(query);
-    
     if (!query) return
 
     const found = products.find(p => 
